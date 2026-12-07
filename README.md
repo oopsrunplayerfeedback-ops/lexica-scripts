@@ -237,6 +237,11 @@ Nếu thư trả lời hay vào Spam của người nhận, thêm vào bản ghi
 
 `python3 tools/fetch_live.py` tải toàn bộ bài đang có trên Blogger vào `source/live-posts.json`. Khi build, bài nào chưa có trong bản sao lưu `source/feed.atom` sẽ tự được thêm vào. Bản hiện tại đã gồm đủ 540 bài (34 bài tháng 11–12 lấy trực tiếp từ trang). Sau khi tên miền đã trỏ sang site mới, thêm `--base https://<tên-blog>.blogspot.com`.
 
+## Giao diện sáng / tối
+
+- Nút ☀/☾ cạnh ô tìm kiếm đổi nền sáng/tối, giống Lucky Almanac. Lựa chọn được nhớ trên máy người đọc; lần đầu vào, trang theo cài đặt sáng/tối của điện thoại hay máy tính.
+- Màu nền sáng nằm trong `src/theme.css` (phần `LIGHT THEME`). Thanh chủ đề dùng icon nét mảnh (`ICON_PATHS` trong `tools/build.py`) thay cho emoji để hiển thị giống nhau trên mọi máy.
+
 ## Bộ đếm người online và lượt truy cập trong ngày
 
 Chân mỗi trang hiện dòng "● 12 online now · 845 visitors today".

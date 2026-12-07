@@ -39,6 +39,26 @@ VISUAL_BASE = "https://lexica-image-assets.thuhienmaytinh.chatgpt.site/images/"
 
 SECTIONS_CFG = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "pillars.json"), encoding="utf8"))
 SECTIONS = SECTIONS_CFG["sections"]
+# Line icons (same on every device, unlike emoji). They inherit the section colour via currentColor.
+ICON_PATHS = {
+    "home": '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+    "dating": '<path d="M12 20.5s-7.5-4.6-9.3-9.4A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 9.3 4.7c-1.8 4.8-9.3 9.4-9.3 9.4z"/>',
+    "work": '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3 13h18"/>',
+    "social-life": '<circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><path d="M15.5 5.3a3.3 3.3 0 0 1 0 6.4M17.5 14a6 6 0 0 1 3.5 5.5"/>',
+    "charisma": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+    "psychology": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>',
+    "culture": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+    "messages": '<path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 11h7M8.5 14h4.5"/>',
+}
+
+
+def icon(name, cls="lx-ic"):
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{ICON_PATHS.get(name, ICON_PATHS["home"])}</svg>')
+
+
+for _k, _v in SECTIONS.items():
+    _v["emoji"] = icon(_k)
 # old Blogger label -> (hub page, display name, emoji, color); replaced by sections in main()
 CATS = {
     "Networking": ("/p/networking.html", "Networking", "💼", "#38bdf8"),
@@ -410,31 +430,41 @@ def head(title, desc, canon, kind="website", extra="", image=None, noindex=False
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="LEXICA Scripts" href="/feed.xml">
 <meta name="theme-color" content="#050507">
+<meta name="color-scheme" content="dark light">
+<script>try{{var t=localStorage.getItem("lx-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}}catch(e){{document.documentElement.dataset.theme="dark"}}</script>
 <meta property="og:site_name" content="LEXICA Scripts"><meta property="og:type" content="{kind}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canon)}"><meta name="twitter:card" content="summary_large_image">
 {img}
 <link rel="stylesheet" href="/assets/legacy.css?v={V['legacy.css']}">
 <link rel="stylesheet" href="/assets/site.css?v={V['site.css']}">
+<link rel="stylesheet" href="/assets/theme.css?v={V['theme.css']}">
 {ads}{extra}{ld}
 </head>"""
 
 
 def header_html():
-    nav = [("Home", "/")] + [(f'{v["emoji"]} {v["short"]}', f"/{k}/") for k, v in SECTIONS.items()]
-    cats = "".join(f'<a class="cat-item" href="{u}">{n}</a>' for n, u in nav)
+    nav = [(icon("home") + "<span>Home</span>", "/", "#d8a84f")] + [
+        (f'{v["emoji"]}<span>{esc(v["short"])}</span>', f"/{k}/", v["color"]) for k, v in SECTIONS.items()]
+    cats = "".join(f'<a class="cat-item" href="{u}" style="--c:{c}">{n}</a>' for n, u, c in nav)
+    theme_btn = ('<button class="lx2-theme" type="button" aria-label="Switch between light and dark theme" title="Light or dark theme">'
+                 '<svg class="lx-ic lx-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">'
+                 '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>'
+                 '<svg class="lx-ic lx-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+                 '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>')
     return f"""<body>
 <a class="lx2-skip" href="#main">Skip to content</a>
 <header class="lx2-header">
  <div class="lx2-bar">
   <a class="lx2-logo" href="/">LEXICA<span>.</span></a>
   <form class="lx2-search" action="/search/" method="get" role="search">
-   <input name="q" type="search" placeholder="Search a situation…" aria-label="Search scripts" autocomplete="off">
+   <input name="q" type="search" placeholder="Search…" aria-label="Search scripts" autocomplete="off">
    <button type="submit" aria-label="Search">⌕</button>
   </form>
-  <details class="lx2-menu"><summary><span>Menu</span></summary><nav aria-label="Menu">{cats}<a class="cat-item" href="/about/">About</a></nav></details>
+  {theme_btn}
+  <details class="lx2-menu"><summary aria-label="Menu"><svg class="lx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lx2-menu-txt">Menu</span></summary><nav aria-label="Menu">{cats}<a class="cat-item lx2-menu-about" href="/about/"><span>About LEXICA</span></a></nav></details>
  </div>
- <nav class="lx2-cats" aria-label="Main sections">{cats}</nav>
+ <nav class="lx2-cats" aria-label="Main sections"><div class="lx2-cats-in">{cats}</div></nav>
 </header>"""
 
 
@@ -442,7 +472,7 @@ def footer_html():
     secs = "".join(f'<a href="/{k}/">{esc(v["name"])}</a>' for k, v in SECTIONS.items())
     return f"""<footer class="lx2-footer"><div class="lx2-footer-in">
 <div><a class="lx2-logo" href="/">LEXICA<span>.</span></a><p>Communication scripts for real life.</p>
-<p class="lx2-slogan">Words aren't just words. <span>They are leverage.</span></p></div>
+<p class="lx2-slogan">Clear words for <span>awkward moments.</span></p></div>
 <nav aria-label="Sections"><h4>Sections</h4>{secs}</nav>
 <nav aria-label="Library"><h4>Library</h4><a href="/archive/">All guides</a><a href="/search/">Search</a><a href="/chat-hub/">Chat Hub</a><a href="/feed.xml">Feed</a></nav>
 <nav aria-label="About"><h4>About</h4><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
@@ -845,7 +875,7 @@ def main():
             shutil.rmtree(os.path.join(OUT, name)) if os.path.isdir(os.path.join(OUT, name)) else os.remove(os.path.join(OUT, name))
     A = os.path.join(OUT, "assets")
     os.makedirs(A, exist_ok=True)
-    for n in ("legacy.css", "site.css"):
+    for n in ("legacy.css", "site.css", "theme.css"):
         css = re.sub(r"/\*.*?\*/", "", read(os.path.join(TPL, n)), flags=re.S)   # small minify: comments + whitespace
         css = re.sub(r"\s*([{};,>])\s*", r"\1", re.sub(r"\s+", " ", css)).replace(";}", "}")
         with open(os.path.join(A, n), "w", encoding="utf8") as f:
@@ -1005,7 +1035,7 @@ def main():
         f'<a class="lx2-sec-card" href="/{k}/" style="--c:{v["color"]}"><span class="lx2-sec-emoji" aria-hidden="true">{v["emoji"]}</span>'
         f'<h3>{esc(v["name"])}</h3><p>{esc(v["desc"])}</p><span class="lx2-more">{len(by_cat.get(k, []))} guides →</span></a>'
         for k, v in SECTIONS.items())
-    recent = sorted(posts, key=lambda x: x["upd"], reverse=True)[:6]
+    recent = [q for q in sorted(posts, key=lambda x: (x["upd"], x["pub"]), reverse=True) if q not in feat][:6]
     home = (f'<main id="main" class="lx2-home">'
             f'<section class="lx2-hero"><span class="lx2-chip">LEXICA SCRIPTS</span>'
             f'<h1>Communication scripts <span>for real life</span></h1>'

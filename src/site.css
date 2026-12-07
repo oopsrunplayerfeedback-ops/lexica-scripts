@@ -143,3 +143,7 @@ body{margin:0;background:radial-gradient(1100px 520px at 12% -8%,rgba(216,168,79
 .lx2-table th,.lx2-table td{border:1px solid var(--lx-line);padding:9px 12px;text-align:left;vertical-align:top}
 .lx2-table th{background:rgba(216,168,79,.1);color:var(--lx-gold)}
 .lx2-byline a{color:var(--lx-gold)!important;text-decoration:none}.lx2-byline a:hover{text-decoration:underline}.lx2-author h2 a{color:inherit!important;text-decoration:none}
+/* lists inside articles: keep bullets inside the reading column on small screens */
+.post-wrapper .post-body ul,.post-wrapper .post-body ol{padding-left:1.35em!important;margin-left:0!important}
+.post-wrapper .post-body li::marker{color:var(--lx-gold)}
+@media(max-width:560px){.lx2-header input[type=search]::placeholder{font-size:13px}}

@@ -6,7 +6,27 @@
     document.addEventListener('keydown', function (e) { if (menu.open && e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
   }
   document.querySelectorAll('.lx2-cats a, .lx2-menu nav a').forEach(function (a) {
-    if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page');
+    var here = location.pathname;
+    if (a.pathname === here) a.setAttribute('aria-current', 'page');
+    else if (a.pathname !== '/' && here.indexOf(a.pathname) === 0) a.setAttribute('aria-current', 'true');
+  });
+  // keep the active section tab visible when the tab row scrolls sideways
+  var activeTab = document.querySelector('.lx2-cats a[aria-current]');
+  if (activeTab && activeTab.scrollIntoView) { try { activeTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+
+  // light / dark theme (remembered on this device, like Lucky Almanac)
+  var themeBtn = document.querySelector('.lx2-theme');
+  function paintTheme(t) {
+    document.documentElement.dataset.theme = t;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'light' ? '#f7f5f0' : '#050507');
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+  }
+  paintTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    paintTheme(t);
+    try { localStorage.setItem('lx-theme', t); } catch (e) {}
   });
 
   function copyText(text, done) {
