@@ -19,5 +19,6 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["StatsCounter"] }],
   // Auto-publishing: every 15 minutes the Worker checks public/next-publish.json and, when a scheduled
   // post is due, calls the Deploy Hook saved in the secret DEPLOY_HOOK_URL (see README.md).
-  "triggers": { "crons": ["*/15 * * * *"] }
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
 }
