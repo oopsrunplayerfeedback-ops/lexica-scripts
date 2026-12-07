@@ -274,3 +274,4 @@ Chân mỗi trang hiện dòng "● 12 online now · 845 visitors today".
 Bản viết lại chi tiết của một bài cũ nằm ở `content/upgrades/<tên>.html`. Phần đầu file ghi `path:` (URL Blogger cũ của bài) và `updated:` (ngày cập nhật). Khi build, nội dung mới thay hẳn nội dung cũ. URL và các liên kết giữ nguyên, bài tự hiện ngày "Updated".
 
 Đợt 1 (07/12/2026) đã nâng 12 bài ngắn lên khoảng 620–930 từ. Mỗi bài có tình huống, tâm lý người nghe, nhiều câu mẫu theo giọng, "What not to say", cách xử lý khi bị phản đối và FAQ.
+
