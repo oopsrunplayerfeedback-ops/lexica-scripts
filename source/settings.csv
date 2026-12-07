@@ -1,0 +1,60 @@
+blog_publishing_mode,blog_admin_permission,blog_author_permission,blog_reader_permission,blog_by_post_archiving,blog_name,blog_description,blog_send_email,blog_adult_content,blog_analytics_account_number,blog_archive_date_format,blog_date_format,blog_time_stamp_format,blog_archive_frequency,blog_locale,blog_time_zone,blog_read_access_mode,blog_use_lightbox,blog_per_post_feed,blog_post_feed,blog_convert_line_breaks,blog_ideas_panel_opt_out,blog_feed_redirect_url,blog_subdomain,blog_float_alignment,blog_searchable,blog_email_post_links,blog_max_num,blog_max_unit,blog_show_url,blog_quick_editing,blog_comment_access,blog_comment_captcha,blog_comment_email,blog_comment_feed,blog_comment_form_location,blog_comment_moderation,blog_comment_moderation_delay,blog_comment_moderation_email,blog_comment_profile_images,blog_comments_allowed,blog_comments_time_stamp_format,blog_default_comments_mode,blog_comment_message,blog_custom_ads_txt,blog_custom_ads_txt_enabled,blog_custom_page_not_found,blog_custom_robots_txt,blog_custom_robots_txt_enabled,blog_meta_description,blog_meta_description_enabled,blog_post_feed_footer,blog_post_template,blog_jump_text,email_for_posting,publish_email_posts,visible_on_profile_page,stats_timeframe,navbar_type,web_fonts,current_layout_type,show_mobile_view,mobile_skin,mobile_skin_variant,adsense_prefs
+HOSTED,djvuivn@gmail.com,,,true,LEXICA Scripts | The Art and Psychology of Communication,"LEXICA Scripts helps you master social intelligence with high-EQ scripts, psychology breakdowns, charisma, dating, and digital communication.",,false,G-M18BT8ZVMW,9,6,2,MONTHLY,en,America/New_York,PUBLIC,true,FULL,FULL,,,,lexicascripts,true,true,false,7,POSTS,true,true,ANYONE_PLUS_OPENID,true,,FULL,EMBEDDED_IFRAME,DISABLED,14,,true,true,2,DEFAULT_HAVE_COMMENTS,,"google.com, pub-2769577563100568, DIRECT, f08c47fec0942fa0",true,"<style>
+  /* Chỉ ẩn các thành phần bài viết và thanh bên ở riêng trang 404 */
+  .blog-posts, .comments, .sidebar-wrapper, .status-msg-wrap, .blog-pager { 
+    display: none !important; 
+  }
+  .err-tag:hover {
+    background: rgba(0, 255, 136, 0.1) !important;
+    border-color: rgba(0, 255, 136, 0.4) !important;
+    color: #00ff88 !important;
+  }
+  .err-btn-main:hover {
+    background: #00e5ff !important;
+    box-shadow: 0 4px 25px rgba(0, 229, 255, 0.4) !important;
+    transform: translateY(-2px);
+  }
+</style>
+
+<div id=""lexica-404-container"">
+  <div style=""text-align: center; padding: 60px 24px; background: rgba(12, 12, 14, 0.6); backdrop-filter: blur(10px); color: #ffffff; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; border-radius: 24px; border: 1px solid rgba(0, 255, 136, 0.15); max-width: 650px; margin: 40px auto; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); position: relative; overflow: hidden;"">
+      
+      <div style=""position: absolute; top: -50px; left: -50px; width: 150px; height: 150px; background: #00ff88; opacity: 0.05; filter: blur(50px); border-radius: 50%;""></div>
+      
+      <h1 style=""font-size: 110px; margin: 0; font-weight: 800; background: linear-gradient(135deg, #00ff88 0%, #00bfff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -4px; line-height: 0.9;"">404</h1>
+      
+      <h2 style=""font-size: 24px; margin: 20px 0 10px 0; font-weight: 700; color: #ffffff; letter-spacing: -0.5px;"">Looks like you've been ghosted.</h2>
+      
+      <p style=""color: #a0a0aa; font-size: 15px; max-width: 520px; margin: 0 auto 35px auto; line-height: 1.6;"">
+          The link you clicked just went completely silent—no replies, no read receipts. In social psychology, we call this a <span style=""color: #00ff88; font-weight: 600;"">""Dead End Dialogue.""</span> Don't double-text this broken link. Let's rebuild your social leverage instead.
+      </p>
+      
+      <div style=""margin-bottom: 40px;"">
+          <p style=""font-size: 12px; color: #666670; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; font-weight: 600;"">Activate your verbal weapons by category:</p>
+          <div style=""display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 580px; margin: 0 auto;"">
+              <a class=""err-tag"" href=""/search/label/Dating"" style=""background: rgba(255,255,255,0.03); color: #fff; padding: 8px 16px; border-radius: 30px; font-size: 13px; text-decoration: none; border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s;"">💘 Dating</a>
+              <a class=""err-tag"" href=""/search/label/Charisma"" style=""background: rgba(255,255,255,0.03); color: #fff; padding: 8px 16px; border-radius: 30px; font-size: 13px; text-decoration: none; border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s;"">🎭 Charisma</a>
+              <a class=""err-tag"" href=""/search/label/Social%20Life"" style=""background: rgba(255,255,255,0.03); color: #fff; padding: 8px 16px; border-radius: 30px; font-size: 13px; text-decoration: none; border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s;"">🥂 Social Life</a>
+              <a class=""err-tag"" href=""/search/label/Digital"" style=""background: rgba(255,255,255,0.03); color: #fff; padding: 8px 16px; border-radius: 30px; font-size: 13px; text-decoration: none; border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s;"">📱 Digital</a>
+              <a class=""err-tag"" href=""/search/label/Networking"" style=""background: rgba(255,255,255,0.03); color: #fff; padding: 8px 16px; border-radius: 30px; font-size: 13px; text-decoration: none; border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s;"">💼 Networking</a>
+              <a class=""err-tag"" href=""/search/label/Psychology"" style=""background: rgba(255,255,255,0.03); color: #fff; padding: 8px 16px; border-radius: 30px; font-size: 13px; text-decoration: none; border: 1px solid rgba(255,255,255,0.08); transition: all 0.2s;"">🧠 Psychology</a>
+          </div>
+      </div>
+      
+      <a class=""err-btn-main"" href=""/"" style=""display: inline-block; background: #00ff88; color: #050505; padding: 14px 35px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; border-radius: 10px; text-decoration: none; box-shadow: 0 4px 20px rgba(0, 255, 136, 0.25); transition: all 0.3s ease;"">
+          Access the Full Matrix
+      </a>
+  </div>
+</div>","User-agent: *
+Allow: /
+Allow: /search/label/
+
+Disallow: /search?q=
+Disallow: /search?updated-max=
+Disallow: /search?max-results=
+Disallow: /*?showComment=
+
+Sitemap: https://www.lexicascripts.com/sitemap.xml
+Sitemap: https://www.lexicascripts.com/sitemap-pages.xml",true,"LEXICA Scripts helps you master social intelligence with high-EQ scripts, psychology breakdowns, charisma, dating, and digital communication.",true,,,,,,,DAY,,,LAYOUTS,false,,,"account_id: ""pub-2769577563100568""
+auto_ads_enabled: true
+"

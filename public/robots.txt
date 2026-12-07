@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search/?q=
+Disallow: /search?q=
+
+Sitemap: https://www.lexicascripts.com/sitemap.xml
+Sitemap: https://www.lexicascripts.com/sitemap-pages.xml

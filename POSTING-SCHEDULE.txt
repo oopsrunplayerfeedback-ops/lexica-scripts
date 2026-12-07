@@ -1,0 +1,68 @@
+LEXICA SCRIPTS – POSTING SCHEDULE (Korea time)
+Made by tools/build.py on Mon, Dec 07, 2026  20:36. It is rewritten on every build.
+
+Scheduled new posts: 30
+  Tue, Dec 08, 2026  09:00  [dating]  What to Text After a First Date
+      content/posts/what-to-text-after-a-first-date.md
+  Wed, Dec 09, 2026  09:00  [work]  What to Say When You Call Out of Work Sick
+      content/posts/what-to-say-when-you-call-out-of-work-sick.md
+  Thu, Dec 10, 2026  09:00  [messages]  What Does ATP Mean in Text, and How to Reply
+      content/posts/what-does-atp-mean-in-text.md
+  Fri, Dec 11, 2026  09:00  [psychology]  How to Apologize Sincerely (and What to Avoid Saying)
+      content/posts/how-to-apologize-sincerely.md
+  Sat, Dec 12, 2026  09:00  [social-life]  How to Leave a Party Early Without Being Rude
+      content/posts/how-to-leave-a-party-early-without-being-rude.md
+  Sun, Dec 13, 2026  09:00  [dating]  How to Reply to a Hinge Like or Comment
+      content/posts/how-to-reply-to-a-hinge-like-or-comment.md
+  Mon, Dec 14, 2026  09:00  [work]  How to Answer "Tell Me About Yourself" in a Job Interview
+      content/posts/how-to-answer-tell-me-about-yourself-in-a-job-interview.md
+  Tue, Dec 15, 2026  09:00  [culture]  How to Apologize in Japanese: Sumimasen, Gomen nasai and More
+      content/posts/how-to-apologize-in-japanese.md
+  Wed, Dec 16, 2026  09:00  [social-life]  What to Say When Someone Is Sad
+      content/posts/what-to-say-when-someone-is-sad.md
+  Thu, Dec 17, 2026  09:00  [social-life]  How to Reply to an Instagram Story Without It Being Awkward
+      content/posts/how-to-reply-to-an-instagram-story.md
+  Fri, Dec 18, 2026  09:00  [work]  How to Respond to a Google Review (Positive and Negative)
+      content/posts/how-to-respond-to-a-google-review.md
+  Sat, Dec 19, 2026  09:00  [messages]  What Does WYLL Mean in Text, and How to Reply
+      content/posts/what-does-wyll-mean-in-text.md
+  Sun, Dec 20, 2026  09:00  [dating]  How to Avoid Oversharing on a First Date
+      content/posts/how-to-avoid-oversharing-on-a-first-date.md
+  Mon, Dec 21, 2026  09:00  [messages]  How to Reply to Happy Birthday Messages
+      content/posts/how-to-reply-to-happy-birthday-messages.md
+  Tue, Dec 22, 2026  09:00  [social-life]  How to Apologize to a Friend You've Hurt
+      content/posts/how-to-apologize-to-a-friend.md
+  Wed, Dec 23, 2026  09:00  [messages]  What to Say When Someone Has a Baby
+      content/posts/what-to-say-when-someone-has-a-baby.md
+  Thu, Dec 24, 2026  09:00  [psychology]  How to Make Up After a Fight Over Text
+      content/posts/how-to-make-up-after-a-fight-over-text.md
+  Fri, Dec 25, 2026  09:00  [messages]  How to Reply to "What's Up?" Texts
+      content/posts/how-to-reply-to-whats-up.md
+  Sat, Dec 26, 2026  09:00  [dating]  How to Ask Someone for Their Number Without Making It Awkward
+      content/posts/how-to-ask-someone-for-their-number.md
+  Sun, Dec 27, 2026  09:00  [social-life]  What to Say to Someone Who Lost a Loved One
+      content/posts/what-to-say-to-someone-who-lost-a-loved-one.md
+  Mon, Dec 28, 2026  09:00  [psychology]  I-Statement Examples for Couples
+      content/posts/i-statement-examples-for-couples.md
+  Tue, Dec 29, 2026  09:00  [dating]  How to Shut Down Unwanted Sexual Texts
+      content/posts/how-to-shut-down-unwanted-sexual-texts.md
+  Wed, Dec 30, 2026  09:00  [psychology]  How to Apologize When You Think You're Right
+      content/posts/how-to-apologize-when-you-think-youre-right.md
+  Thu, Dec 31, 2026  09:00  [dating]  What to Do When Someone Sends Mixed Signals Over Text
+      content/posts/what-to-do-when-someone-sends-mixed-signals-over-text.md
+  Fri, Jan 01, 2027  09:00  [dating]  How to Ask Someone Out in Real Life, Not on a Dating App
+      content/posts/how-to-ask-someone-out-in-real-life.md
+  Sat, Jan 02, 2027  09:00  [work]  How to Negotiate Salary After a Job Offer
+      content/posts/how-to-negotiate-salary-after-a-job-offer.md
+  Sun, Jan 03, 2027  09:00  [messages]  How to Reply to a Happy Thanksgiving Message
+      content/posts/how-to-reply-to-a-happy-thanksgiving-message.md
+  Mon, Jan 04, 2027  09:00  [work]  How to Ask for a Raise at Work
+      content/posts/how-to-ask-for-a-raise-at-work.md
+  Tue, Jan 05, 2027  09:00  [culture]  What to Say to Colleagues and Friends During Ramadan
+      content/posts/what-to-say-during-ramadan.md
+  Wed, Jan 06, 2027  09:00  [culture]  What to Say to Someone Celebrating Eid
+      content/posts/what-to-say-to-someone-celebrating-eid.md
+
+Scheduled rewrites / updates: 0
+
+Drafts (never shown until draft: false): 0

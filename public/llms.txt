@@ -1,0 +1,33 @@
+# LEXICA Scripts
+
+> LEXICA Scripts helps you master social intelligence with high-EQ scripts, psychology breakdowns, charisma, dating, and digital communication.
+
+LEXICA publishes English communication scripts for dating, work, social life and digital messages, with short explanations of the psychology behind them. Content is for general education, not clinical, legal or medical advice.
+
+## Topics
+- [Dating & Texting](https://www.lexicascripts.com/dating/): What to say on dating apps, before and after dates, and in everyday texting: openers, follow-ups, slow replies, honest interest and clear endings. (39 guides)
+- [Work & Networking](https://www.lexicascripts.com/work/): Scripts for colleagues, managers, clients and professional contacts, plus the online messages that come with modern work: team chats, creator posts and public replies. (89 guides)
+- [Social Life & Boundaries](https://www.lexicascripts.com/social-life/): Friends, family, neighbours and group plans: how to say no kindly, ask for what you need, handle awkward moments and keep relationships warm. (37 guides)
+- [Confidence & Charisma](https://www.lexicascripts.com/charisma/): Speaking with presence: presentations, meetings, first impressions, pauses, praise and criticism, and the practice habits that build calm confidence. (50 guides)
+- [Psychology of Conversation](https://www.lexicascripts.com/psychology/): Why conversations go the way they do: reassurance loops, mixed signals, feelings without blame, group decisions and repairing trust. (29 guides)
+- [Culture & Etiquette](https://www.lexicascripts.com/culture/): Communicating across cultures: meals, celebrations, greetings, international meetings, high-context workplaces and recovering from a cultural mistake. (45 guides)
+- [Message Templates](https://www.lexicascripts.com/messages/): Ready-to-adapt wishes, greetings and everyday text messages for birthdays, holidays, thanks, apologies, condolences and invitations. (16 guides)
+
+## In-depth guides
+- [Group Outings and Dinners: Scripts for Plans, Seats, Arrival Times and Leaving Early](https://www.lexicascripts.com/social-life/group-outings-and-dinners/)
+- [Naming Feelings Without Blame: Scripts for Emotional Moments](https://www.lexicascripts.com/psychology/naming-feelings-without-blame/)
+- [How to Say No to Extra Work at Short Notice](https://www.lexicascripts.com/work/how-to-say-no-to-extra-work-at-short-notice/)
+- [Practice Partners and Restart Days: Scripts for Building Habits That Stick](https://www.lexicascripts.com/charisma/practice-partners-and-restart-days/)
+- [First-Date Logistics: Group Dates, Tickets, Travel, Noise, Numbers and Check-Ins](https://www.lexicascripts.com/dating/first-date-logistics/)
+- [International Meetings: Introductions, Greetings, Pitches and Approvals](https://www.lexicascripts.com/culture/international-meetings/)
+
+## About
+- [About LEXICA](https://www.lexicascripts.com/about/)
+- [Editorial standards](https://www.lexicascripts.com/editorial-standards/)
+- [Contact](https://www.lexicascripts.com/contact/)
+- [All guides](https://www.lexicascripts.com/archive/)
+
+## Optional
+- [Sitemap (articles)](https://www.lexicascripts.com/sitemap.xml)
+- [Sitemap (pages)](https://www.lexicascripts.com/sitemap-pages.xml)
+- [Atom feed](https://www.lexicascripts.com/feed.xml)

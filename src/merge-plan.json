@@ -1,0 +1,569 @@
+{
+ "note": "Merge plan for thin posts. Edit titles/intros freely. 'into': folded into an existing long post. 'clusters': combined guide hosted at the first URL; other URLs 301 to it.",
+ "into": [
+  {
+   "host": "/2026/06/the-screenshot-safe-boundary-protecting.html",
+   "members": [
+    "/2026/11/say-you-wont-forward-a-screenshot-without-permission.html"
+   ]
+  },
+  {
+   "host": "/2026/06/he-ai-reply-detox-restoring-human-tone.html",
+   "members": [
+    "/2026/11/tell-a-group-an-ai-summary-needs-human-review.html"
+   ]
+  },
+  {
+   "host": "/2026/11/how-to-set-urgency-expectations-in_4.html",
+   "members": [
+    "/2026/05/the-247-boundary-reset-script-digital.html",
+    "/2026/06/the-scarcity-matrix-protecting.html"
+   ]
+  },
+  {
+   "host": "/2026/11/how-to-recover-when-you-lose-your-train_9.html",
+   "members": [
+    "/2026/06/social-anxiety-curing-subconscious.html"
+   ]
+  },
+  {
+   "host": "/2026/11/how-to-respond-to-praise-when-work-was_7.html",
+   "members": [
+    "/2026/05/social-sophistication-high-status.html",
+    "/2026/11/answer-a-compliment-when-you-feel-awkward.html"
+   ]
+  },
+  {
+   "host": "/2026/06/the-event-re-entry-script.html",
+   "members": [
+    "/2026/06/audience-rescue-ghosted-follower.html"
+   ]
+  },
+  {
+   "host": "/2026/07/the-boundary-safe-collaboration-ask.html",
+   "members": [
+    "/2026/06/the-franklin-hack-building-deep-loyalty.html"
+   ]
+  },
+  {
+   "host": "/2026/06/manage-client-overreach-with-boundary.html",
+   "members": [
+    "/2026/06/the-scarcity-anchor-high-status.html"
+   ]
+  },
+  {
+   "host": "/2026/07/the-re-entry-signal-script.html",
+   "members": [
+    "/2026/06/reviving-expired-network-connection.html"
+   ]
+  },
+  {
+   "host": "/2026/07/how-to-say-no-to-last-minute-social.html",
+   "members": [
+    "/2026/05/topic-turning-down-last-minute.html",
+    "/2026/06/addressing-broken-promises-holding.html",
+    "/2026/05/post-01-elegant-wedding-refusal.html"
+   ]
+  },
+  {
+   "host": "/2026/05/how-to-move-beyond-surface-level-small.html",
+   "members": [
+    "/2026/05/topic-exiting-boring-conversation.html"
+   ]
+  },
+  {
+   "host": "/2026/07/trust-repair-window-reconnect-after-awkwardness-distance-tension.html",
+   "members": [
+    "/2026/05/topic-reconnecting-with-old-friend.html",
+    "/2026/06/the-cognitive-debt-mirage-realigning.html"
+   ]
+  },
+  {
+   "host": "/2026/11/how-to-check-assumption-before_2.html",
+   "members": [
+    "/2026/06/cognitive-reflex-neutralization.html",
+    "/2026/05/the-halo-effect-anchoring-of-first.html"
+   ]
+  }
+ ],
+ "clusters": [
+  {
+   "label": "Self-Growth",
+   "title": "Practice Partners and Restart Days: Scripts for Building Habits That Stick",
+   "intro": "Habits rarely fail in one big moment. They slip when a week goes missing, when progress feels invisible, or when a practice partner checks in the wrong way. These short scripts cover the conversations that keep a skill or habit going: asking to watch first, defining what done looks like, applying a lesson in a smaller way, choosing what to track, restarting without drama and telling a partner what actually helps.",
+   "host": "/2026/11/tell-a-practice-partner-why-you-want-to-repeat-a-scenario.html",
+   "members": [
+    "/2026/11/ask-to-observe-a-skill-before-trying-it.html",
+    "/2026/11/decide-what-to-track-during-a-speaking-challenge.html",
+    "/2026/11/pick-a-restart-point-after-missing-a-week.html",
+    "/2026/11/report-progress-when-the-final-goal-is-still-far-off.html",
+    "/2026/11/set-a-baseline-for-a-habit-you-keep-restarting.html",
+    "/2026/11/tell-a-partner-which-schedule-change-worked.html",
+    "/2026/11/tell-an-accountability-partner-what-kind-of-check-in-helps.html",
+    "/2026/11/define-what-done-looks-like-for-a-first-attempt.html",
+    "/2026/11/pick-a-smaller-way-to-apply-a-course-lesson.html"
+   ]
+  },
+  {
+   "label": "Digital",
+   "title": "Team Chats and Shared Files: Scripts That Keep Digital Work Organized",
+   "intro": "Most digital friction at work is not conflict. It is version chaos, scattered threads and old channels people keep posting in. These scripts help you ask for clearer file names and tracked changes, pull a discussion into one thread, fix a wrong attachment, share only the finished parts of a recording, leave a mailing list and retire an old chat.",
+   "host": "/2026/11/ask-people-to-mark-changes-in-a-shared-draft.html",
+   "members": [
+    "/2026/11/ask-for-file-naming-that-makes-versions-clear.html",
+    "/2026/11/ask-a-team-to-reply-in-one-thread.html",
+    "/2026/11/send-a-clean-replacement-after-attaching-the-wrong-file.html",
+    "/2026/11/tell-a-team-which-parts-of-a-recording-are-ready-to-share.html",
+    "/2026/11/say-a-shared-chat-is-archived-and-point-people-elsewhere.html",
+    "/2026/11/ask-someone-to-remove-you-from-an-email-distribution-list.html"
+   ]
+  },
+  {
+   "label": "Digital",
+   "title": "Creator Writing Scripts: Hooks, Calls to Action and Posts That Fell Flat",
+   "intro": "Writing for an audience is a promise: the hook says what the post will deliver, and the rest has to keep that promise. These examples show how to write a hook that pays off, rewrite one that overpromises, ask for one clear action, challenge common advice with evidence, announce a change and rework a post that got little engagement.",
+   "host": "/2026/05/the-algorithm-flop-recovery-formula.html",
+   "members": [
+    "/2026/05/the-high-converting-hook-rewrite.html",
+    "/2026/05/the-desperation-free-cta-rewrite.html",
+    "/2026/06/the-dissonant-thought-leadership.html",
+    "/2026/05/the-unfollow-spree-audit-script.html",
+    "/2026/05/the-cringe-free-emoji-calibration.html",
+    "/2026/06/the-audience-attention-hook-mechanics.html"
+   ]
+  },
+  {
+   "label": "Digital",
+   "title": "Freelance and Brand Deal Messages: Pitches, Prices and Saying No",
+   "intro": "Freelancers and creators spend a surprising amount of time writing about money. These scripts cover the whole arc of a deal: pitching one clear idea, following up with something useful, asking for a decision before you hold time, explaining a rate, adjusting scope after a low offer, raising prices and declining work that sits below your floor.",
+   "host": "/2026/05/the-collaboration-pitch-refactor.html",
+   "members": [
+    "/2026/05/the-no-reply-pitch-re-engagement-b2b.html",
+    "/2026/06/the-high-stakes-digital-closer.html",
+    "/2026/05/the-low-budget-rejection-script-value.html",
+    "/2026/05/the-price-increase-announcement.html",
+    "/2026/06/the-compensation-anchoring-mechanism.html",
+    "/2026/06/handling-lowball-offer-negotiating.html",
+    "/2026/05/the-scarcity-principle-navigating.html"
+   ]
+  },
+  {
+   "label": "Digital",
+   "title": "Brand Account Replies: Public Mistakes, Reviews, Corrections, Delays and Missed Messages",
+   "intro": "When a brand account replies in public, everyone else reads the answer too. The situations below share one rule: say what happened in plain words, then say what happens next. Use them to own a mistake, answer a negative review, credit someone who spotted a correction, announce a delay or apologise to a follower you overlooked.",
+   "host": "/2026/05/the-public-blunder-ownership-script.html",
+   "members": [
+    "/2026/06/the-negative-brand-review-disarmer.html",
+    "/2026/06/the-delayed-project-launch-fix.html",
+    "/2026/05/the-ghosted-follower-rescue-script.html",
+    "/2026/11/give-credit-for-a-correction-in-a-public-update.html"
+   ]
+  },
+  {
+   "label": "Charisma",
+   "title": "Presenting to a Room: Scripts for Slides, Prepared Statements, Numbers and Audience Input",
+   "intro": "Confident presenters are rarely the ones with perfect slides. They are the ones who guide the room through each moment. These scripts cover the small moves that make a talk easy to follow: introducing a visual, reading a prepared statement honestly, asking the room for one example, taking a quick show of hands and saying numbers slowly enough to write down.",
+   "host": "/2026/11/introduce-a-visual-aid-without-reading-the-slide.html",
+   "members": [
+    "/2026/11/acknowledge-that-you-are-reading-a-prepared-statement.html",
+    "/2026/11/ask-a-room-for-one-example-instead-of-general-feedback.html",
+    "/2026/11/ask-for-a-show-of-hands-with-clear-choices.html",
+    "/2026/11/say-a-number-slowly-enough-for-an-audience-to-write-down.html"
+   ]
+  },
+  {
+   "label": "Charisma",
+   "title": "The Strategic Pause: Scripts for Pausing Before You Answer",
+   "intro": "A short pause can make an answer sound considered instead of rushed. It also gives you time to choose your words when the stakes are high. These scripts show how to pause on purpose before an important reply, under pressure, during a negotiation and when a meeting drifts away from its main issue.",
+   "host": "/2026/06/the-gravity-of-silence-psychological.html",
+   "members": [
+    "/2026/06/strategic-silence-power-of-pause.html",
+    "/2026/05/psychological-dominance-pressure-pause.html",
+    "/2026/05/the-strategic-silence-how-to-leverage.html",
+    "/2026/05/the-power-of-pause-command-room.html"
+   ]
+  },
+  {
+   "label": "Charisma",
+   "title": "Pushback and Public Criticism: How to Stay Steady When Your Work Is Challenged",
+   "intro": "Being challenged in front of others triggers a strong urge to defend yourself fast. The scripts below slow that moment down. They show how to answer public criticism, respond to a hostile comment, stay engaged when your work is questioned, justify a proposal, state a clear position and protect your speaking turn without escalating.",
+   "host": "/2026/06/verbal-shield-neutralizing-public.html",
+   "members": [
+    "/2026/06/the-critic-rebound-capitalizing-on.html",
+    "/2026/05/the-eye-contact-trap-how-to-maintain.html",
+    "/2026/05/the-qualification-trap-why-high-status.html",
+    "/2026/05/linguistic-dominance-high-status-frame.html",
+    "/2026/05/conversation-dynamics-interruption.html"
+   ]
+  },
+  {
+   "label": "Charisma",
+   "title": "Meeting Moments: Arriving Late, Telling a Short Story and Making a Clear Recommendation",
+   "intro": "Some of the most noticeable moments in a meeting last less than a minute. Walking in late, sharing a quick story, making a recommendation or slowing a rushed conversation all shape how people hear you. These four scripts keep those moments short, calm and useful.",
+   "host": "/2026/05/high-status-alignment-why-elites-never.html",
+   "members": [
+    "/2026/05/advanced-storytelling-status-framing.html",
+    "/2026/05/vocal-tonality-downtalking-inflection.html",
+    "/2026/05/the-speed-brake-code-how-to-neutralize.html"
+   ]
+  },
+  {
+   "label": "Networking",
+   "title": "Joining a New Team: Introductions, First Questions and Cross-Team Relationships",
+   "intro": "The first weeks on a new team set expectations that are hard to change later. These scripts help you introduce yourself without a long speech, learn how the team handles questions, ask for context before joining a project, get to know a coworker and agree on who owns shared work across teams.",
+   "host": "/2026/05/topic-introducing-yourself-to-new-team.html",
+   "members": [
+    "/2026/06/aura-anchoring-first-impression.html",
+    "/2026/11/ask-a-new-team-how-it-handles-questions.html",
+    "/2026/11/ask-for-context-before-joining-a-new-project.html",
+    "/2026/05/the-ben-franklin-effect-building.html",
+    "/2026/06/how-to-build-authentic-executive.html",
+    "/2026/11/clarify-who-owns-a-shared-deliverable.html"
+   ]
+  },
+  {
+   "label": "Networking",
+   "title": "Owning Mistakes and Bad News at Work Without Losing Trust",
+   "intro": "People forgive mistakes more easily than surprises. The scripts in this guide help you tell a manager or client about an error, give a correction, thank someone who caught a problem, deliver bad news with a decision attached, explain a missed timeline and recover quickly from a small slip while speaking.",
+   "host": "/2026/06/high-eq-blame-management-admit-mistakes.html",
+   "members": [
+    "/2026/05/topic-admitting-error-to-clientboss.html",
+    "/2026/11/thank-someone-for-catching-an-error-before-release.html",
+    "/2026/05/managing-up-delivering-bad-news-to.html",
+    "/2026/06/how-to-protect-your-professional.html",
+    "/2026/05/the-pratfall-effect-turning-mistakes.html",
+    "/2026/05/the-spotlight-effect-curing-public.html"
+   ]
+  },
+  {
+   "label": "Networking",
+   "title": "Workload and Deadline Scripts: Saying No, Pushing Back and Asking for Time",
+   "intro": "Saying yes to everything feels cooperative until the work starts to slip. These scripts help you protect your capacity in a professional way: decline extra work, offer an alternative to an unrealistic deadline, ask for an extension with a plan, respond to scope creep, keep confidential information private and turn down a proposal without leaving people waiting.",
+   "host": "/2026/05/topic-declining-extra-work-subtly.html",
+   "members": [
+    "/2026/06/rejecting-exploitative-timelines.html",
+    "/2026/05/topic-asking-for-deadline-extension-ask.html",
+    "/2026/06/how-to-deflect-unreasonable-scope.html",
+    "/2026/06/how-to-protect-sensitive-information.html",
+    "/2026/11/ask-for-examples-before-accepting-a-committee-role.html",
+    "/2026/05/the-gentle-rejection-script-psychology.html"
+   ]
+  },
+  {
+   "label": "Networking",
+   "title": "Meeting and Event Requests: Agendas, Notes, Formats and Shorter Sessions",
+   "intro": "A short question before a meeting or event can save everyone an hour. These scripts show how to ask for an agenda before accepting, check whether a workshop is hands-on, offer to take notes, request notes from a session you missed, move a check-in to a written update and suggest a shorter format.",
+   "host": "/2026/11/ask-to-see-a-meeting-agenda-before-accepting.html",
+   "members": [
+    "/2026/11/ask-an-organizer-whether-a-workshop-is-hands-on.html",
+    "/2026/11/offer-to-take-meeting-notes-for-one-session.html",
+    "/2026/11/request-the-notes-from-a-conference-session-you-missed.html",
+    "/2026/11/ask-to-move-a-check-in-to-a-written-update.html",
+    "/2026/11/suggest-a-shorter-version-of-a-proposed-workshop.html"
+   ]
+  },
+  {
+   "label": "Networking",
+   "title": "Asking Permission Before You Share: Quotes, Work Samples, Templates, Clips and Bios",
+   "intro": "Reusing someone's words or work feels harmless until they see it somewhere they did not expect. A short permission request prevents that. These scripts cover quoting a colleague in a recap or a message in a newsletter, sharing a work sample, reusing a template, reposting a creator's clip with new captions and asking a guest to review their event bio.",
+   "host": "/2026/11/ask-whether-you-may-quote-a-colleague-in-a-team-recap.html",
+   "members": [
+    "/2026/11/blog-post.html",
+    "/2026/11/ask-for-permission-to-reuse-a-shared-template.html",
+    "/2026/11/ask-a-guest-to-review-their-event-bio.html",
+    "/2026/11/ask-permission-before-quoting-a-message-in-a-newsletter.html",
+    "/2026/11/ask-a-creator-before-reposting-their-clip-with-new-captions.html"
+   ]
+  },
+  {
+   "label": "Networking",
+   "title": "Interruptions, Uncomfortable Jokes and Tough Reviews at Work",
+   "intro": "Workplace friction often shows up in small moments: someone talks over you, a joke lands badly or a review stings. These scripts help you keep a meeting on track, finish your point after an interruption, respond when a manager cuts in, correct missing credit, address an inappropriate joke and reply to a negative performance review.",
+   "host": "/2026/06/how-to-shut-down-aggressive.html",
+   "members": [
+    "/2026/05/how-to-respond-to-negative-performance.html",
+    "/2026/06/shutting-down-corporate-disrespect.html",
+    "/2026/05/handling-credit-stealers-reclaiming.html",
+    "/2026/06/handling-higher-status-interruption.html",
+    "/2026/05/recovering-from-interruption-regaining.html",
+    "/2026/05/interrupted-in-conversations-how-to.html"
+   ]
+  },
+  {
+   "label": "Networking",
+   "title": "Career Messages: Salary Reviews, Resignation Notes, Practice Interviews and Follow-Ups",
+   "intro": "Career moves often depend on a short message sent at the right time. These four scripts help you ask for a salary review when your role has grown, write a brief resignation note, trade practice interviews with a peer and follow up on an email that went unanswered.",
+   "host": "/2026/05/value-based-salary-negotiation-script.html",
+   "members": [
+    "/2026/05/topic-leaving-job-professionally.html",
+    "/2026/11/ask-a-peer-to-trade-practice-interviews.html",
+    "/2026/05/topic-chasing-up-unanswered-email.html"
+   ]
+  },
+  {
+   "label": "SocialLife",
+   "title": "Group Outings and Dinners: Scripts for Plans, Seats, Arrival Times and Leaving Early",
+   "intro": "Group plans go smoothly when people say what they need early and lightly. These scripts cover the common snags of an outing: agreeing how long to stay at each stop, joining only part of the plan, changing the route on a walk, asking for a quieter table or a closed window, raising a seating concern, arriving late or after the meal, and heading home before everyone else.",
+   "host": "/2026/11/ask-friends-to-agree-on-how-long-to-spend-at-each-stop.html",
+   "members": [
+    "/2026/11/tell-friends-youll-join-only-the-first-stop.html",
+    "/2026/11/tell-a-friend-you-need-to-head-home-from-an-outing.html",
+    "/2026/11/suggest-a-quiet-table-at-a-group-dinner.html",
+    "/2026/11/raise-a-seating-concern-in-a-shared-car.html",
+    "/2026/05/topic-handling-late-arrival-gracefully.html",
+    "/2026/11/tell-a-host-you-need-to-arrive-after-the-meal.html",
+    "/2026/11/tell-a-group-youre-bringing-fruit-instead-of-dessert.html",
+    "/2026/11/ask-to-change-the-route-on-a-group-walk.html",
+    "/2026/11/ask-someone-to-keep-a-window-closed-during-dinner.html"
+   ]
+  },
+  {
+   "label": "SocialLife",
+   "title": "Small Offers Between Friends: Helping, Hosting and Thoughtful Check-Ins",
+   "intro": "Kindness lands best when it is specific and easy to accept. These scripts show how to offer help without making it awkward: cleaning up after a meal, carrying something heavy, taking the group photo, pairing up at a class, plant-sitting for part of a trip, returning a forgotten item and asking about birthday plans.",
+   "host": "/2026/11/ask-a-host-whether-you-can-help-clean-up.html",
+   "members": [
+    "/2026/11/offer-help-when-you-notice-someone-carrying-too-much.html",
+    "/2026/11/offer-to-take-a-group-photo-instead-of-being-in-it.html",
+    "/2026/11/offer-to-pair-up-with-someone-at-a-class.html",
+    "/2026/11/tell-a-friend-you-can-look-after-their-plants-for-part-of-a-trip.html",
+    "/2026/11/tell-a-friend-you-found-something-they-left-behind.html",
+    "/2026/11/ask-a-friend-about-their-preferred-birthday-plans.html"
+   ]
+  },
+  {
+   "label": "SocialLife",
+   "title": "Small Boundaries With Friends, Family and Neighbors",
+   "intro": "Small boundaries are easier to set before they turn into resentment. These scripts help you ask a friend to check before using your things, say no to lending a favourite item, ask a neighbour for a quieter door, thank someone without starting a gift exchange and decline a family favour you cannot take on.",
+   "host": "/2026/11/ask-a-friend-to-check-before-using-your-kitchen-supplies.html",
+   "members": [
+    "/2026/11/tell-a-friend-you-cant-lend-a-favorite-item.html",
+    "/2026/11/ask-a-neighbor-for-a-quieter-door-close.html",
+    "/2026/11/thank-a-neighbor-for-a-small-favor-without-starting-a-gift-exchange.html",
+    "/2026/06/saying-no-to-family-favors-setting.html"
+   ]
+  },
+  {
+   "label": "SocialLife",
+   "title": "Intrusive Questions and Unwanted Advice: Polite Ways to Hold Your Ground",
+   "intro": "You do not owe everyone an answer, and you do not have to be rude to keep something private. These scripts help you handle personal questions from acquaintances and relatives, and respond to unsolicited advice from friends or coworkers while keeping the relationship warm.",
+   "host": "/2026/05/topic-reacting-to-inappropriate.html",
+   "members": [
+    "/2026/06/how-to-smoothly-deflect-intrusive.html",
+    "/2026/06/deflecting-unwarranted-intimacy-how-to.html",
+    "/2026/05/the-low-reactivity-frame-art-of.html",
+    "/2026/06/responding-to-unsolicited-advice-gently.html",
+    "/2026/05/the-uninvited-critic-art-of-dismissing.html"
+   ]
+  },
+  {
+   "label": "Dating",
+   "title": "First-Date Logistics: Group Dates, Tickets, Travel, Noise, Numbers and Check-Ins",
+   "intro": "Practical details can make an early date feel easy or awkward. Raising them lightly keeps the focus on the person. These scripts cover group dates, bringing a dog, paying for your own ticket, travelling separately, rescheduling on the day, checking you can hear each other in a loud venue, swapping numbers in person and agreeing how to handle safety check-ins.",
+   "host": "/2026/11/ask-whether-youre-both-bringing-a-friend-to-a-group-date.html",
+   "members": [
+    "/2026/11/ask-a-date-whether-bringing-a-dog-would-work.html",
+    "/2026/11/say-you-prefer-to-pay-for-your-own-tickets-before-a-date.html",
+    "/2026/11/say-youre-fine-with-separate-travel-plans-to-a-date.html",
+    "/2026/11/tell-a-date-you-need-to-reschedule-on-the-same-day.html",
+    "/2026/11/ask-a-date-whether-they-can-hear-you-over-the-music.html",
+    "/2026/11/ask-a-date-how-they-prefer-to-handle-phone-check-ins.html",
+    "/2026/11/tell-someone-youd-prefer-to-exchange-numbers-in-person.html"
+   ]
+  },
+  {
+   "label": "Dating",
+   "title": "Planning Dates You Both Enjoy: Preferences, Surprises, Gifts, Privacy and Labels",
+   "intro": "Good dates are built from honest preferences, not guesses. These scripts help you offer to plan the next outing, suggest different activities, say a surprise plan makes you uneasy, skip early gift-giving, ask for a second date with a concrete idea, keep a family topic private and check before introducing someone as your partner.",
+   "host": "/2026/11/tell-a-date-you-would-like-to-plan-the-next-outing.html",
+   "members": [
+    "/2026/11/tell-someone-you-prefer-different-dating-activities.html",
+    "/2026/11/tell-someone-a-surprise-date-plan-makes-you-uncomfortable.html",
+    "/2026/11/tell-a-date-you-prefer-to-skip-gift-giving-early-on.html",
+    "/2026/05/how-to-ask-for-second-date.html",
+    "/2026/11/ask-before-introducing-a-date-as-your-partner.html",
+    "/2026/11/tell-a-date-you-want-to-keep-a-family-topic-private.html"
+   ]
+  },
+  {
+   "label": "Dating",
+   "title": "When Texting Slows Down: Scripts for Fades, Silences and Fresh Starts",
+   "intro": "A slower reply is information, not a verdict. These scripts help you respond calmly when messages become less frequent, when someone returns after silence, when a former match reaches out, when a chat stalls and when you get a short text after a date.",
+   "host": "/2026/05/handling-slow-fade-responding-to.html",
+   "members": [
+    "/2026/05/handling-ghosters-return-managing-re.html",
+    "/2026/05/how-to-revive-dead-conversation.html",
+    "/2026/05/handling-ghosted-relationship-handling.html",
+    "/2026/06/reconnecting-with-ghoster-handling.html",
+    "/2026/06/responding-to-cold-date-text-managing.html"
+   ]
+  },
+  {
+   "label": "Dating",
+   "title": "Early Dating Scripts: Openers, Compliments, Honest Interest and Clear Endings",
+   "intro": "Early dating rewards clarity more than clever lines. These scripts move from the first message to the honest conversations that follow: opening from a profile detail, suggesting a meeting, giving a comfortable compliment, flirting kindly, raising romantic interest, defining what you want and ending things respectfully.",
+   "host": "/2026/05/best-hinge-openers-for-guys.html",
+   "members": [
+    "/2026/05/moving-text-to-real-life-frictionless.html",
+    "/2026/05/high-rizz-flattery.html",
+    "/2026/05/the-art-of-flirty-push-pull-creating.html",
+    "/2026/05/overcoming-friendzone-flipping-dynamic.html",
+    "/2026/05/escaping-situationship.html",
+    "/2026/06/escaping-friendzone-flipping-script.html",
+    "/2026/05/polite-date-refusal-declining-match.html"
+   ]
+  },
+  {
+   "label": "Psychology",
+   "title": "Naming Feelings Without Blame: Scripts for Emotional Moments",
+   "intro": "Strong feelings are easier to talk about when you describe them instead of acting them out. These scripts help you name a stress reaction without blaming anyone, ask for time before labelling a feeling, explain mixed emotions after a decision, say a familiar joke still hurts, admit a good plan feels overwhelming, ask whether a reaction is about the present situation and check whether you misread a short reply.",
+   "host": "/2026/11/describe-a-stress-reaction-without-blaming-the-other-person.html",
+   "members": [
+    "/2026/11/say-you-need-time-before-naming-what-you-feel.html",
+    "/2026/11/tell-someone-you-felt-relief-after-a-decision-you-also-regret.html",
+    "/2026/11/tell-a-friend-why-you-stopped-talking-mid-story.html",
+    "/2026/11/ask-for-space-to-finish-a-thought-in-a-difficult-talk.html",
+    "/2026/11/ask-a-friend-to-stay-while-you-make-an-uncomfortable-call.html",
+    "/2026/11/check-whether-you-misread-a-short-reply.html",
+    "/2026/11/tell-someone-a-familiar-joke-still-hurts.html",
+    "/2026/11/say-a-good-plan-still-feels-overwhelming.html",
+    "/2026/11/ask-whether-someones-reaction-is-about-the-current-situation.html"
+   ]
+  },
+  {
+   "label": "Psychology",
+   "title": "Better Group Decisions: Scripts for Owners, Independent Feedback and Fair Comparisons",
+   "intro": "Groups make poor decisions for predictable reasons: nobody owns the choice, the loudest voice anchors everyone, or options are framed unevenly. These scripts counter those patterns by naming an owner, collecting independent feedback, comparing options fairly, reassessing sunk costs and testing ideas in real workflows.",
+   "host": "/2026/05/the-bystander-effect-breaking.html",
+   "members": [
+    "/2026/05/the-asch-conformity-effect-overcoming.html",
+    "/2026/05/the-framing-effect-psychology-of-choice.html",
+    "/2026/05/he-sunk-cost-fallacy-irrational.html",
+    "/2026/05/the-in-group-bias-secret-to-rapid-group.html",
+    "/2026/05/the-higher-status-interrupt-controlling.html",
+    "/2026/05/the-endowment-effect-psychology-of.html",
+    "/2026/05/the-design-disagreement-alignment.html"
+   ]
+  },
+  {
+   "label": "Cultural",
+   "title": "Shared Meals Abroad: Scripts for Dishes, Serving Order, Ingredients and Arrival Times",
+   "intro": "Meals are where cultural differences show up fastest, and where a small question is usually welcome. These scripts help you check what time to arrive, ask about serving order, pass a shared dish correctly, ask what is in a dish and recover gracefully after a dining mistake.",
+   "host": "/2026/05/the-dining-faux-pas-recovery.html",
+   "members": [
+    "/2026/11/ask-about-the-order-of-a-shared-meal.html",
+    "/2026/11/check-how-to-pass-a-shared-dish-around-the-table.html",
+    "/2026/11/tell-a-host-you-need-to-check-whats-in-a-dish.html",
+    "/2026/11/check-what-time-an-invitation-expects-you-to-arrive.html"
+   ]
+  },
+  {
+   "label": "Cultural",
+   "title": "Celebrations and Toasts Abroad: What to Say as a Guest",
+   "intro": "Celebrations come with customs that hosts may not think to explain. These scripts help you give or join a toast, check who is being invited to speak, respond to an invitation to sing, ask whether to stay for a farewell custom and handle small practical questions at a home celebration.",
+   "host": "/2026/05/article-19-toasting-etiquette-inversion.html",
+   "members": [
+    "/2026/11/ask-whether-a-group-toast-includes-everyone.html",
+    "/2026/11/clarify-which-guest-is-being-invited-to-speak-at-a-celebration.html",
+    "/2026/11/say-youre-happy-to-listen-to-a-song-before-joining.html",
+    "/2026/11/check-whether-to-stay-for-the-farewell-custom.html",
+    "/2026/11/ask-where-to-leave-a-coat-at-a-home-celebration.html",
+    "/2026/05/topic-giving-memorable-toast-delivering.html"
+   ]
+  },
+  {
+   "label": "Cultural",
+   "title": "International Meetings: Introductions, Greetings, Pitches and Approvals",
+   "intro": "International work goes better when you ask about expectations instead of assuming them. These scripts help you introduce yourself respectfully, check greeting etiquette before a formal visit, adapt a pitch for an international audience and find out who can approve a cross-team proposal.",
+   "host": "/2026/06/the-institutional-neutrality-protocol.html",
+   "members": [
+    "/2026/05/article-18-gender-protocol-diplomacy.html",
+    "/2026/05/article-21-multi-culture-pitch.html",
+    "/2026/05/article-17-high-power-distance-alignment.html"
+   ]
+  },
+  {
+   "label": "Cultural",
+   "title": "Handling Criticism and Scope Requests From Clients and Colleagues",
+   "intro": "Pushback from a stakeholder, a client asking for extra work or a public misstep with a colleague can all damage trust if handled in a rush. These three scripts show how to respond to criticism of a demo, answer an out-of-scope request and apologise after calling someone out in a group chat.",
+   "host": "/2026/05/article-20-low-context-directness.html",
+   "members": [
+    "/2026/06/the-boundary-reset-metric-disarming.html",
+    "/2026/05/article-16-collectivist-conflict.html"
+   ]
+  },
+  {
+   "label": "Digital",
+   "title": "Clear Work Messages: Subject Lines, Voice Notes, Meeting Links and Emoji",
+   "intro": "A message can be polite and still leave people guessing what to do. These scripts make everyday work messages easier to act on: a subject line that names the decision, a voice note with a time-sensitive detail flagged, a replacement meeting link people can find, a gentle push toward the shared help channel, and emoji that support your meaning instead of blurring it.",
+   "host": "/2026/11/ask-for-a-subject-line-that-shows-the-decision-needed.html",
+   "members": [
+    "/2026/11/tell-someone-a-voice-note-contains-a-time-sensitive-detail.html",
+    "/2026/11/tell-attendees-where-to-find-a-replacement-meeting-link.html",
+    "/2026/11/ask-someone-to-use-a-shared-channel-for-routine-help.html",
+    "/2026/11/reply-when-someone-thinks-an-automated-message-was-personal.html",
+    "/2026/11/ask-someone-to-explain-an-emoji-reaction-to-a-decision.html",
+    "/2026/06/the-emotional-calibration-in-digital.html"
+   ]
+  },
+  {
+   "label": "Charisma",
+   "title": "Transitions and Q&A: Scripts for Changing Topics, Fixing Slips and Ending Well",
+   "intro": "The moments between points are where presentations often wobble. These scripts help you signpost a change of topic, define a term you already used, correct yourself after using the wrong project name, explain why a detail was left out, signal your last point and close a Q&A when one question needs more time.",
+   "host": "/2026/11/give-a-verbal-signpost-before-changing-topics.html",
+   "members": [
+    "/2026/11/recover-when-you-use-the-wrong-name-for-a-project.html",
+    "/2026/11/stop-and-define-a-term-you-have-already-used.html",
+    "/2026/11/signal-that-you-have-one-last-point-before-ending.html",
+    "/2026/11/explain-why-a-detail-was-omitted-from-a-presentation.html",
+    "/2026/11/close-a-q-a-when-one-question-needs-more-time.html"
+   ]
+  }
+ ],
+ "keep_for_expansion": [
+  "/2026/05/the-pygmalion-effect-art-of-positive.html",
+  "/2026/11/tell-a-client-their-handoff-is-ready-for-review.html"
+ ],
+ "retire": {
+  "/2026/06/the-critic-rebound-strategy-weaponizing.html": "/2026/05/the-alpha-strategy-how-to-disarm-public.html",
+  "/2026/06/the-scope-defense-protocol-slamming.html": "/2026/06/the-scope-creep-stopper-script-project.html",
+  "/2026/06/the-digital-asymmetry-of-hostility.html": "/2026/05/the-hate-comment-rebound-script.html",
+  "/2026/06/the-livestream-silence-breaker-digital.html": "/2026/06/the-livestream-silence-breaker-real.html",
+  "/2026/06/the-asymmetric-deference-architecture.html": "/2026/06/the-asymmetric-harmony-protocol.html",
+  "/2026/05/the-ultimate-guide-to-surviving-modern.html": "/2026/06/overcoming-choice-overload-focus-anchor.html",
+  "/2026/06/the-one-person-focus-reset-how-to-date.html": "/2026/06/overcoming-choice-overload-focus-anchor.html",
+  "/2026/06/the-romantic-availability-multiplier.html": "/2026/07/honest-signal-method-dating-digital-communication.html",
+  "/2026/06/the-radical-accountability-paradigm.html": "/2026/06/managing-public-mistake-owning-and.html",
+  "/2026/06/the-capacity-compass-how-to-decline.html": "/2026/05/article-1-boundary-assertion-protocol.html",
+  "/2026/06/the-cognitive-re-engagement-loop.html": "/2026/05/the-client-ghosting-recover-script.html",
+  "/2026/06/responding-to-backhanded-compliments.html": "/2026/05/defusing-backhanded-compliments-wisely.html",
+  "/2026/06/navigating-high-context-professional.html": "/2026/05/article-12-indirect-refusal-decoder.html",
+  "/2026/06/flipping-interview-frame-breaking-down.html": "/2026/06/the-attraction-calibration-architecture.html",
+  "/2026/06/onboarding-charismatically-making.html": "/2026/06/the-onboarding-accelerator-commanding.html",
+  "/2026/06/architecting-premium-link-in-bio.html": "/2026/05/the-link-in-bio-traffic-accelerator.html",
+  "/2026/07/the-seen-person-effect-how-to-make.html": "/2026/07/inclusive-presence-reset-make-people-feel-welcome.html",
+  "/2026/06/how-to-include-someone-in-group.html": "/2026/07/inclusive-presence-reset-make-people-feel-welcome.html",
+  "/2026/07/the-non-reactive-presence-reset-how-to.html": "/2026/06/the-cognitive-de-escalation.html",
+  "/2026/06/the-calm-magnetism-method-how-to-hold.html": "/2026/07/the-voice-ease-framework.html",
+  "/2026/06/the-self-respect-reset-how-to-stop.html": "/2026/06/social-boundary-taxonomy-art-of-elegant.html",
+  "/2026/07/the-selective-attention-signal.html": "/2026/06/the-warm-authority-method-how-to-be.html",
+  "/2026/07/how-to-say-no-to-last-minute-social.html": "/2026/05/overcoming-fear-of-saying-no.html",
+  "/2026/06/ai-text-transparency-script-dating-real-voice.html": "/2026/06/the-ai-honesty-check-how-to-keep-dating.html",
+  "/2026/07/soft-exclusivity-conversation-ask-for-clarity-without-pressure.html": "/2026/05/the-investment-check-ultimatum-script.html",
+  "/2026/06/the-attention-protection-method-how-to.html": "/2026/06/the-attention-reset-system-reclaiming.html",
+  "/2026/07/the-secure-connection-reset-how-to-stop.html": "/2026/07/the-reassurance-loop-why-one-answer-never-feels-like-enough.html",
+  "/2026/11/how-to-follow-up-after-no-reply.html": "/2026/05/the-hate-comment-rebound-script-Overcoming-Texting-Silence.html",
+  "/2026/07/the-calm-conflict-reset-how-to-stay.html": "/2026/06/the-cognitive-de-escalation.html",
+  "/2026/06/he-ai-reply-detox-restoring-human-tone.html": "/2026/07/how-to-make-conversations-feel-human-again-in-an-ai-polished-world.html",
+  "/2026/07/the-context-rich-reply-map.html": "/2026/07/how-to-make-conversations-feel-human-again-in-an-ai-polished-world.html",
+  "/2026/07/subtle-boundary-reply-match-too-familiar-too-fast.html": "/2026/06/speed-braking-fast-escalation-holding.html",
+  "/2026/07/the-screenshot-safe-dm-filter.html": "/2026/06/the-screenshot-safe-boundary-protecting.html",
+  "/2026/07/the-public-apology-refresh-repairing.html": "/2026/05/the-public-blunder-ownership-script.html",
+  "/2026/06/the-human-signal-reset-digital-presence.html": "/2026/07/how-to-make-conversations-feel-human-again-in-an-ai-polished-world.html",
+  "/2026/06/the-dormant-contact-revival-script.html": "/2026/07/the-re-entry-signal-script.html",
+  "/2026/07/how-to-recover-after-saying-the-wrong-thing-in-a-social-setting.html": "/2026/07/the-charismatic-reset-point.html",
+  "/2026/07/how-to-respond-when-someone-gets-too-personal-too-fast.html": "/2026/05/topic-reacting-to-inappropriate.html",
+  "/2026/06/the-overthinking-reset-loop-calmer.html": "/2026/07/the-social-ease-reset-how-to-feel-less.html",
+  "/2026/07/the-slow-fade-response-map-what-to-say.html": "/2026/07/texting-anxiety-reset-new-match-changes-pace.html"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "note": "Site structure. Each post goes to one section. Order of rules: 'paths' (exact old URL) > 'keywords' (inside its old label) > 'labels'. Edit freely and rebuild.",
+ "sections": {
+  "dating": {
+   "name": "Dating & Texting",
+   "short": "Dating",
+   "emoji": "💘",
+   "color": "#fb7185",
+   "desc": "What to say on dating apps, before and after dates, and in everyday texting: openers, follow-ups, slow replies, honest interest and clear endings."
+  },
+  "work": {
+   "name": "Work & Networking",
+   "short": "Work",
+   "emoji": "💼",
+   "color": "#38bdf8",
+   "desc": "Scripts for colleagues, managers, clients and professional contacts, plus the online messages that come with modern work: team chats, creator posts and public replies."
+  },
+  "social-life": {
+   "name": "Social Life & Boundaries",
+   "short": "Social Life",
+   "emoji": "🥂",
+   "color": "#f0abfc",
+   "desc": "Friends, family, neighbours and group plans: how to say no kindly, ask for what you need, handle awkward moments and keep relationships warm."
+  },
+  "charisma": {
+   "name": "Confidence & Charisma",
+   "short": "Charisma",
+   "emoji": "🎭",
+   "color": "#d8a84f",
+   "desc": "Speaking with presence: presentations, meetings, first impressions, pauses, praise and criticism, and the practice habits that build calm confidence."
+  },
+  "psychology": {
+   "name": "Psychology of Conversation",
+   "short": "Psychology",
+   "emoji": "🧠",
+   "color": "#4ade80",
+   "desc": "Why conversations go the way they do: reassurance loops, mixed signals, feelings without blame, group decisions and repairing trust."
+  },
+  "culture": {
+   "name": "Culture & Etiquette",
+   "short": "Culture",
+   "emoji": "🌍",
+   "color": "#facc15",
+   "desc": "Communicating across cultures: meals, celebrations, greetings, international meetings, high-context workplaces and recovering from a cultural mistake."
+  },
+  "messages": {
+   "name": "Message Templates",
+   "short": "Messages",
+   "emoji": "✉️",
+   "color": "#a78bfa",
+   "desc": "Ready-to-adapt wishes, greetings and everyday text messages for birthdays, holidays, thanks, apologies, condolences and invitations."
+  }
+ },
+ "labels": {
+  "Dating": "dating",
+  "Networking": "work",
+  "Digital": "work",
+  "SocialLife": "social-life",
+  "Charisma": "charisma",
+  "Self-Growth": "charisma",
+  "Psychology": "psychology",
+  "Cultural": "culture",
+  "Wishes and Greetings": "messages",
+  "Text Messages": "messages"
+ },
+ "keywords": {
+  "Digital": [
+   [
+    "dating",
+    "\\b(DM|DMs|Screenshot|AI Reply|Context-Rich Reply|Human Signal|Cold DM)\\b"
+   ]
+  ],
+  "Self-Growth": [
+   [
+    "work",
+    "(?i)onboarding|critic rebound|accountability|project mistake|workplace|digital asset|scope|critique|task becomes urgent|which conversations need|extra work"
+   ],
+   [
+    "social-life",
+    "(?i)boundar|say no|saying no|yes into a no|capacity|explain(ing)? yourself|moment to read|small request|approval|validation|calm conflict|invitation"
+   ],
+   [
+    "dating",
+    "(?i)when dating"
+   ]
+  ]
+ },
+ "paths": {
+  "/2026/06/managing-public-mistake-owning-and.html": "work",
+  "/2026/06/requesting-deadline-extension-securing.html": "work"
+ }
+}

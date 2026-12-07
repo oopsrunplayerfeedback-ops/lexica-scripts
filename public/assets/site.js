@@ -1,0 +1,106 @@
+(function () {
+  'use strict';
+  var menu = document.querySelector('.lx2-menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (menu.open && e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+  document.querySelectorAll('.lx2-cats a, .lx2-menu nav a').forEach(function (a) {
+    if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page');
+  });
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy this script:', text); });
+    } else {
+      window.prompt('Copy this script:', text);
+      done();
+    }
+  }
+
+  // Buttons used inside older posts (the Blogger theme defined these globally).
+  window.lexicaCopiedState = window.lexicaCopiedState || function (btn) {
+    var old = btn.innerText;
+    btn.innerText = '✓ COPIED';
+    btn.classList.add('is-copied');
+    setTimeout(function () { btn.innerText = old; btn.classList.remove('is-copied'); }, 2000);
+  };
+  window.copyScript = window.copyScript || function (btn) {
+    var card = btn.closest('.script-card');
+    var target = card && (card.querySelector('.copy-target') || card.querySelector('.script-highlight') || card.querySelector('.script-text') || card.querySelector('blockquote'));
+    if (!target) return;
+    copyText(target.innerText.trim(), function () { window.lexicaCopiedState(btn); });
+  };
+  window.toggleMore = window.toggleMore || function (btn) {
+    var card = btn.closest('.script-card');
+    var content = card && card.querySelector('.extra-content');
+    if (!content) return;
+    var show = getComputedStyle(content).display === 'none';
+    content.style.display = show ? 'block' : 'none';
+    btn.innerText = show ? 'VIEW LESS' : 'VIEW MORE';
+  };
+  window.sharePost = window.sharePost || function () {
+    var data = { title: document.title, url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    copyText(location.href, function () { alert('Link copied!'); });
+  };
+
+  // One-click copy for every script line that has no copy button yet.
+  var body = document.querySelector('.post-wrapper .post-body');
+  if (!body) return;
+  var hasOwnButton = function (el) {
+    if (el.matches('[data-lexica-line], .copy-target') || el.querySelector('[data-lexica-line], .copy-target') || el.closest('[data-lexica-line], .lx-collection')) return true;
+    var card = el.closest('.script-card');
+    return card && card.querySelector('button[onclick*="copyScript"], [data-lexica-copy], [data-lx-copy]');
+  };
+  var seen = [];
+  body.querySelectorAll('blockquote, .script-text, .main-copy').forEach(function (el) {
+    if (seen.some(function (s) { return s.contains(el) || el.contains(s); })) return;
+    // only real script lines: no headings, sections or nested quotes inside, and not a whole article block
+    if (el.querySelector('h1,h2,h3,h4,h5,h6,section,article,blockquote,ul,ol,table')) return;
+    var text = (el.innerText || '').replace(/\s+/g, ' ').trim().replace(/^[“"]|[”"]$/g, '');
+    if (text.length < 12 || text.length > 700 || hasOwnButton(el)) return;
+    seen.push(el);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lx2-copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy this script');
+    btn.addEventListener('click', function () {
+      copyText(text, function () {
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('is-copied');
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 1800);
+      });
+    });
+    el.classList.add('lx2-has-copy');
+    el.insertAdjacentElement('afterend', btn);
+  });
+})();
+
+// Live visitor counter (footer). Asks /api/stats once a minute while the tab is visible.
+// No cookies or local storage: visitors are counted anonymously by the Worker.
+(function () {
+  var box = document.getElementById('lx-live');
+  if (!box || !window.fetch) return;
+  var fmt = function (n) { try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); } };
+  var busy = false, last = 0;
+  function show(d) {
+    if (!d || typeof d.online !== 'number') return;
+    box.querySelector('[data-k="online"]').textContent = fmt(Math.max(1, d.online));
+    box.querySelector('[data-k="today"]').textContent = fmt(Math.max(1, d.today));
+    box.hidden = false;
+  }
+  function ping() {
+    if (busy || document.visibilityState === 'hidden' || Date.now() - last < 30000) return;
+    busy = true; last = Date.now();
+    fetch('/api/stats', { method: 'POST', credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(show)
+      .catch(function () {})
+      .then(function () { busy = false; });
+  }
+  setTimeout(ping, 1200);
+  setInterval(ping, 60000);
+  document.addEventListener('visibilitychange', ping);
+})();
