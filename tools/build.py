@@ -460,9 +460,7 @@ def head(title, desc, canon, kind="website", extra="", image=None, noindex=False
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canon)}"><meta name="twitter:card" content="summary_large_image">
 {img}
-<link rel="stylesheet" href="/assets/legacy.css?v={V['legacy.css']}">
-<link rel="stylesheet" href="/assets/site.css?v={V['site.css']}">
-<link rel="stylesheet" href="/assets/theme.css?v={V['theme.css']}">
+<link rel="stylesheet" href="/assets/lexica.css?v={V['lexica.css']}">
 {ads}{extra}{ld}
 </head>"""
 
@@ -497,9 +495,9 @@ def footer_html():
     return f"""<footer class="lx2-footer"><div class="lx2-footer-in">
 <div><a class="lx2-logo" href="/">LEXICA<span>.</span></a><p>Communication scripts for real life.</p>
 <p class="lx2-slogan">Clear words for <span>awkward moments.</span></p></div>
-<nav aria-label="Sections"><h4>Sections</h4>{secs}</nav>
-<nav aria-label="Library"><h4>Library</h4><a href="/archive/">All guides</a><a href="/search/">Search</a><a href="/feed.xml">Feed</a></nav>
-<nav aria-label="About"><h4>About</h4><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
+<nav aria-label="Sections"><h2 class="lx2-fh">Sections</h2>{secs}</nav>
+<nav aria-label="Library"><h2 class="lx2-fh">Library</h2><a href="/archive/">All guides</a><a href="/search/">Search</a><a href="/feed.xml">Feed</a></nav>
+<nav aria-label="About"><h2 class="lx2-fh">About</h2><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
 </div><p class="lx2-live" id="lx-live" hidden><span><i class="lx2-live-dot" aria-hidden="true"></i><b data-k="online">–</b> online now</span><span><b data-k="today">–</b> visitors today</span></p><p class="lx2-copy">© LEXICA Scripts. All rights reserved.</p></footer>
 <script src="/assets/site.js?v={V['site.js']}" defer></script>
 {"<script>window.LEXICA_GA_IMMEDIATE=true</script>" if GA_IMMEDIATE else ""}<script src="/assets/analytics.js?v={V['analytics.js']}" defer></script>"""
@@ -958,11 +956,15 @@ def main():
             shutil.rmtree(os.path.join(OUT, name)) if os.path.isdir(os.path.join(OUT, name)) else os.remove(os.path.join(OUT, name))
     A = os.path.join(OUT, "assets")
     os.makedirs(A, exist_ok=True)
+    bundle = []
     for n in ("legacy.css", "site.css", "theme.css"):
         css = re.sub(r"/\*.*?\*/", "", read(os.path.join(TPL, n)), flags=re.S)   # small minify: comments + whitespace
         css = re.sub(r"\s*([{};,>])\s*", r"\1", re.sub(r"\s+", " ", css)).replace(";}", "}")
-        with open(os.path.join(A, n), "w", encoding="utf8") as f:
-            f.write(css.strip())
+        bundle.append(css.strip())
+        if os.path.exists(os.path.join(A, n)):
+            os.remove(os.path.join(A, n))
+    with open(os.path.join(A, "lexica.css"), "w", encoding="utf8") as f:   # one stylesheet = one blocking request
+        f.write("\n".join(bundle))
     for old in ("og-default.png",):
         if os.path.exists(os.path.join(A, old)):
             os.remove(os.path.join(A, old))

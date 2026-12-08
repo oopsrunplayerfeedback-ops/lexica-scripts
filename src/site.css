@@ -45,7 +45,7 @@ body{margin:0;background:radial-gradient(1100px 520px at 12% -8%,rgba(216,168,79
 /* footer */
 .lx2-footer{margin-top:40px;border-top:1px solid var(--lx-line);background:rgba(255,255,255,.02)}
 .lx2-footer-in{max-width:1180px;margin:0 auto;padding:34px 18px 10px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
-.lx2-footer h4{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lx-gold)}.lx2-footer nav a{display:block;padding:4px 0;color:var(--lx-muted)!important;text-decoration:none;font-size:14px}.lx2-footer nav a:hover{color:#fff!important}
+.lx2-footer h4,.lx2-footer .lx2-fh{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lx-gold)}.lx2-footer nav a{display:block;padding:4px 0;color:var(--lx-muted)!important;text-decoration:none;font-size:14px}.lx2-footer nav a:hover{color:#fff!important}
 .lx2-footer p{color:var(--lx-muted);font-size:14px;margin:8px 0}.lx2-slogan span{color:var(--lx-gold)}.lx2-copy{max-width:1180px;margin:0 auto;padding:6px 18px 28px;font-size:12px!important}
 @media(max-width:760px){.lx2-footer-in{grid-template-columns:1fr 1fr}.lx2-pn{grid-template-columns:1fr}.lx2-list li{flex-direction:column;gap:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
