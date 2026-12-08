@@ -5,7 +5,7 @@ Reads the Blogger export (source/feed.atom) and writes the full site to public/.
 Run:  python3 tools/build.py
 Keeps every old Blogger URL (e.g. /2026/06/slug.html, /p/dating.html).
 """
-import csv, hashlib, html, json, os, re, shutil, sys
+import collections, csv, hashlib, html, json, os, re, shutil, sys
 from urllib.parse import quote, unquote
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
@@ -48,6 +48,7 @@ ICON_PATHS = {
     "charisma": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
     "psychology": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>',
     "culture": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+    "guides": '<path d="M4 5.5h16M4 12h16M4 18.5h16" opacity=".35"/><path d="M4 5.5h3M4 12h3M4 18.5h3"/>',
     "messages": '<path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 11h7M8.5 14h4.5"/>',
 }
 
@@ -72,7 +73,7 @@ CATS = {
     "Wishes and Greetings": ("/p/wishes-and-greetings.html", "Wishes and Greetings", "✦", "#a78bfa"),
     "Text Messages": ("/p/text-messages.html", "Text Messages", "↗", "#00e5ff"),
 }
-NAV = [("Home", "/"), ("About", "/p/about-us.html"), ("Chat Hub", "/p/chathub.html"),
+NAV = [("Home", "/"), ("About", "/p/about-us.html"),
        ("✦ Wishes and Greetings", "/p/wishes-and-greetings.html"), ("↗ Text Messages", "/p/text-messages.html")]
 STOP = set("a an the to of and or for in on at with your you how what when who why is are be it this that "
            "from by as into about without while do does ask say tell can not no yes my me we our their they "
@@ -101,6 +102,29 @@ def write(rel, data):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf8") as f:
         f.write(data)
+
+
+SEARCH_SKIP = set("say said says can could would should will just like also one two get got make want need know think "
+                  "them they their there then than been being were was has have had did does doing very more most much "
+                  "some something someone other into about over only even still really thing things way time".split())
+
+
+def seo_title(t):
+    """Add the brand only when the title still fits in a search result (about 65 characters)."""
+    return f"{t} | LEXICA" if len(t) + 9 <= 65 else t
+
+
+def meta_desc(d, limit=158):
+    """Keep meta descriptions inside what search results show, ending on a full sentence when possible."""
+    d = re.sub(r"\s+", " ", d or "").strip()
+    if len(d) <= limit + 2:
+        return d
+    out = ""
+    for sent in re.split(r"(?<=[.!?])\s+", d):
+        if len(out) + len(sent) + 1 > limit:
+            break
+        out = (out + " " + sent).strip()
+    return out if len(out) >= 70 else trim(d, limit)
 
 
 def text_of(h):
@@ -462,7 +486,7 @@ def header_html():
    <button type="submit" aria-label="Search">⌕</button>
   </form>
   {theme_btn}
-  <details class="lx2-menu"><summary aria-label="Menu"><svg class="lx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lx2-menu-txt">Menu</span></summary><nav aria-label="Menu">{cats}<a class="cat-item lx2-menu-about" href="/about/"><span>About LEXICA</span></a></nav></details>
+  <details class="lx2-menu"><summary aria-label="Menu"><svg class="lx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lx2-menu-txt">Menu</span></summary><nav aria-label="Menu">{cats}<a class="cat-item lx2-menu-all" href="/archive/" style="--c:#d8a84f">{icon("guides")}<span>All Guides</span></a><a class="cat-item lx2-menu-about" href="/about/"><span>About LEXICA</span></a></nav></details>
  </div>
  <nav class="lx2-cats" aria-label="Main sections"><div class="lx2-cats-in">{cats}</div></nav>
 </header>"""
@@ -474,7 +498,7 @@ def footer_html():
 <div><a class="lx2-logo" href="/">LEXICA<span>.</span></a><p>Communication scripts for real life.</p>
 <p class="lx2-slogan">Clear words for <span>awkward moments.</span></p></div>
 <nav aria-label="Sections"><h4>Sections</h4>{secs}</nav>
-<nav aria-label="Library"><h4>Library</h4><a href="/archive/">All guides</a><a href="/search/">Search</a><a href="/chat-hub/">Chat Hub</a><a href="/feed.xml">Feed</a></nav>
+<nav aria-label="Library"><h4>Library</h4><a href="/archive/">All guides</a><a href="/search/">Search</a><a href="/feed.xml">Feed</a></nav>
 <nav aria-label="About"><h4>About</h4><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
 </div><p class="lx2-live" id="lx-live" hidden><span><i class="lx2-live-dot" aria-hidden="true"></i><b data-k="online">–</b> online now</span><span><b data-k="today">–</b> visitors today</span></p><p class="lx2-copy">© LEXICA Scripts. All rights reserved.</p></footer>
 <script src="/assets/site.js?v={V['site.js']}" defer></script>
@@ -564,6 +588,59 @@ AUTHOR_BOX = (f'<aside class="lx2-author" aria-label="About the author"><span cl
               f'<a href="/contact/">Report a mistake</a></p></div></aside>')
 
 
+EXAMPLE_JUMP_WORDS = 120   # words between "In short" and the first sample lines before a jump link is worth it
+JUMPS = [0]
+
+
+def stack_tables(content):
+    """Label each table cell with its column name so phones can show rows as small cards."""
+    def one(t):
+        t = t.group(0)
+        h = re.search(r"<thead>(.*?)</thead>", t, re.S)
+        if not h:
+            return t
+        heads = [text_of(x).strip() for x in re.findall(r"<th\b[^>]*>(.*?)</th>", h.group(1), re.S)]
+
+        def row(r):
+            i = [0]
+
+            def cell(c):
+                lab = heads[i[0]] if i[0] < len(heads) else ""
+                i[0] += 1
+                return f'<{c.group(1)} data-label="{esc(lab)}"' if lab and "data-label" not in c.group(0) else c.group(0)
+            return re.sub(r"<(td|th)\b", cell, r.group(0))
+        body = re.sub(r"<tbody>.*?</tbody>", lambda b: re.sub(r"<tr\b.*?</tr>", row, b.group(0), flags=re.S), t, flags=re.S)
+        return body.replace("<table", '<table class="lx-stack"', 1) if 'class="' not in body.split(">", 1)[0] else body
+    return re.sub(r"<table\b.*?</table>", one, content, flags=re.S)
+
+
+def add_example_jump(content):
+    """Add 'Jump to examples' under the In short box when the first sample lines sit deep in the post."""
+    if "lx2-toc" in content or "lexica-excerpt" not in content:
+        return content
+    m = re.search(r'<p class="lexica-excerpt"[^>]*>.*?</p>', content, re.S)
+    if not m:
+        return content
+    rest = content[m.end():]
+    parts = re.split(r'(<h2\b[^>]*>.*?</h2>)', rest, flags=re.S)
+    words = len(text_of(parts[0]).split())
+    for i in range(1, len(parts), 2):
+        sec = parts[i + 1] if i + 1 < len(parts) else ""
+        if "<blockquote" in sec:
+            if words < EXAMPLE_JUMP_WORDS:
+                return content
+            h = parts[i]
+            idm = re.search(r'\bid="([^"]+)"', h)
+            anchor = idm.group(1) if idm else "examples"
+            if not idm:
+                parts[i] = h.replace("<h2", '<h2 id="examples"', 1)
+            JUMPS[0] += 1
+            link = f'<p class="lx2-jump"><a href="#{anchor}">Jump to examples <span aria-hidden="true">↓</span></a></p>'
+            return content[:m.end()] + link + "".join(parts)
+        words += len(text_of(parts[i] + sec).split())
+    return content
+
+
 def build_post(p, posts_by_cat, all_posts, visuals):
     cat = primary(p)
     cu, cn, ce, cc = CATS.get(cat, ("/", cat or "Scripts", "•", "#d8a84f"))
@@ -577,6 +654,7 @@ def build_post(p, posts_by_cat, all_posts, visuals):
             content = f"<span aria-hidden='true' class='lx-post-marker {cls}' hidden='hidden'></span>" + content
     if "<h1" not in content:
         content = f'<h1 class="lx2-title">{esc(p["title"])}</h1>' + content
+    content = add_example_jump(stack_tables(content))
     visual = ""
     if IMAGES and canon in visuals and (VISUAL_BASE + p["id"] + ".webp") not in BROKEN_IMG:
         src = IMGMAP.get(VISUAL_BASE + p["id"] + ".webp", VISUAL_BASE + p["id"] + ".webp")
@@ -641,7 +719,7 @@ def build_post(p, posts_by_cat, all_posts, visuals):
         ld.append(faq)
         FAQ_COUNT[0] += 1
     extra = f'<meta property="article:published_time" content="{p["pub"]}"><meta property="article:section" content="{esc(cn)}">'
-    doc = head(f'{p["title"]} | LEXICA', p["excerpt"], canon, "article", extra, image=image, jsonld=ld)
+    doc = head(seo_title(p["title"]), meta_desc(p["excerpt"]), canon, "article", extra, image=image, jsonld=ld)
     doc += header_html()
     doc += (f'<main id="main" class="main-grid lx2-main"><article class="post-wrapper" id="post-{p["id"]}">{bc_html}{meta}'
             f'<div class="post-body entry-content">{content}{visual}</div>{author}{after}</article></main>')
@@ -653,19 +731,21 @@ PRIVACY_COUNTER = ('<h2 id="visitor-counter">Visitor counter</h2><p>The "online 
 
 PAGE_MAP = {
     "/p/about-us.html": "/about/", "/p/contact-us.html": "/contact/", "/p/privacy-policy.html": "/privacy-policy/",
-    "/p/terms-of-service.html": "/terms/", "/p/chathub.html": "/chat-hub/", "/p/editorial-standards.html": "/editorial-standards/",
+    "/p/terms-of-service.html": "/terms/", "/p/chathub.html": "/contact/", "/p/editorial-standards.html": "/editorial-standards/",
     "/p/wishes-and-greetings.html": "/messages/wishes-and-greetings/", "/p/text-messages.html": "/messages/text-messages/",
     "/p/llmstxt.html": "/llms.txt", "/p/about.html": "/about/",
     "/p/dating.html": "/dating/", "/p/digital.html": "/work/", "/p/networking.html": "/work/", "/p/social-life.html": "/social-life/",
     "/p/charisma.html": "/charisma/", "/p/self-growth.html": "/charisma/", "/p/psychology.html": "/psychology/", "/p/cultural.html": "/culture/",
 }
-NOINDEX_PAGES = {"/chat-hub/"}
+NOINDEX_PAGES = set()
+# Pages taken down for good: old address -> where visitors are sent instead (permanent 301).
+RETIRED_PAGES = {"/p/chathub.html": "/contact/", "/chat-hub/": "/contact/", "/chat-hub": "/contact/"}
 
 
 def build_page(p, seo):
     canon = SITE + p["path"]
     s = seo.get(SITE + p["old"], {})
-    title = p.get("seo_title") or s.get("title") or f'{p["title"]} | LEXICA'
+    title = p.get("seo_title") or s.get("title") or seo_title(p["title"])
     desc = p.get("desc") or s.get("desc") or trim(text_of(p["content"]), 155) or BLOG_DESC
     ex = load_json("page-extras.json", {}).get(SITE + p["old"], {})
     content = fix_images(ex.get("collection") or p["content"], p["path"])
@@ -722,6 +802,7 @@ def build_section(key, plist, all_posts):
         sel = [q for q in plist if q["path"] not in used and (rx == "rest" or re.search(rx, q["title"], re.I))]
         used.update(q["path"] for q in sel)
         return f'<ul class="lx2-list lx2-list-ex">{"".join(post_li(q) for q in sel)}</ul>' if sel else ""
+    body = re.sub(r"<h2>", '<h2 id="guides">', body, count=1) if "<h2>" in body else body
     body = re.sub(r"<!--start-->", start, body)
     body = re.sub(r"<!--list:(.*?)-->", lst, body)
     rest = [q for q in plist if q["path"] not in used]
@@ -742,8 +823,10 @@ def build_section(key, plist, all_posts):
     bc = (f'<nav aria-label="Breadcrumb" class="lexica-breadcrumb"><ol><li><a href="/">Home</a></li>'
           f'<li><span aria-current="page">{esc(cfg["name"])}</span></li></ol></nav>')
     hero = (f'<header class="lx2-pillar-hero" style="--c:{cfg["color"]}"><span class="lx2-chip" style="--c:{cfg["color"]}">{cfg["emoji"]} {len(plist)} guides</span>'
-            f'<h1>{esc(title)}</h1><p class="lx2-pillar-desc">{esc(desc)}</p></header>')
-    doc = head(f"{title} | LEXICA", desc, canon, jsonld=ld)
+            f'<h1>{esc(title)}</h1><p class="lx2-pillar-desc">{esc(desc)}</p>'
+            + ('<a class="lx2-browse" href="#guides">Browse guides <span aria-hidden="true">↓</span></a>' if 'id="guides"' in body else '')
+            + '</header>')
+    doc = head(seo_title(title), meta_desc(desc), canon, jsonld=ld)
     doc += header_html()
     doc += (f'<main id="main" class="main-grid lx2-main"><article class="post-wrapper page-wrapper lx2-pillar">{bc}{hero}'
             f'<div class="post-body entry-content">{body}</div>{AUTHOR_BOX}</article></main>')
@@ -994,7 +1077,8 @@ def main():
         p["old"] = p["path"]
         p["path"] = PAGE_MAP.get(p["path"], p["path"])
         old_to_new[p["old"]] = p["path"]
-    pages = [p for p in pages if p["path"].endswith("/") and p["path"].strip("/") not in SECTIONS]
+    pages = [p for p in pages if p["old"] not in RETIRED_PAGES and p["path"].endswith("/") and p["path"].strip("/") not in SECTIONS]
+    old_to_new.update(RETIRED_PAGES)
     for old, new in PAGE_MAP.items():
         old_to_new.setdefault(old, new)
     for label, sec in SECTIONS_CFG["labels"].items():
@@ -1046,7 +1130,7 @@ def main():
             f'<section class="lx2-home-sec"><h2>In-depth guides</h2><p class="lx2-home-intro">Our most complete guides: the situation, the psychology, several scripts and how to practise them.</p>'
             f'<div class="lx2-grid">{"".join(card(q) for q in feat)}</div></section>'
             f'<section class="lx2-home-sec"><h2>Recently updated</h2><div class="lx2-grid">{"".join(card(q) for q in recent)}</div>'
-            f'<p class="lx2-hub"><a href="/archive/">Browse all {len(posts)} guides →</a></p></section>'
+            f'<p class="lx2-hub lx2-hub-btn"><a href="/archive/">Browse all {len(posts)} guides →</a></p></section>'
             f'<section class="lx2-home-sec lx2-how"><h2>How every LEXICA guide works</h2><ol class="lx2-steps">'
             f'<li><b>The situation</b><span>A specific moment you might actually face, and why it feels hard.</span></li>'
             f'<li><b>The psychology</b><span>What the other person is likely to hear, and why some wording lands better.</span></li>'
@@ -1065,12 +1149,16 @@ def main():
 
     # ---- archive (by section) and search
     arch = "".join(
-        f'<section class="lx2-after lx2-index"><h2><a href="/{k}/">{esc(v["name"])}</a> <small>{len(by_cat.get(k, []))} guides</small></h2>'
-        f'<ul class="lx2-list">{"".join(li(q) for q in sorted(by_cat.get(k, []), key=lambda x: x["title"]))}</ul></section>'
+        f'<section class="lx2-after lx2-index" id="{k}" style="--c:{v["color"]}"><h2><span class="lx2-index-ic">{v["emoji"]}</span><a href="/{k}/">{esc(v["name"])}</a> <small>{len(by_cat.get(k, []))} guides</small>'
+        f'</h2><ul class="lx2-list">{"".join(li(q) for q in sorted(by_cat.get(k, []), key=lambda x: x["title"]))}</ul>'
+        f'<p class="lx2-top-row"><a class="lx2-top" href="#top">↑ Back to topics</a></p></section>'
         for k, v in SECTIONS.items())
-    doc = head("All Guides | LEXICA", f"Every LEXICA guide ({len(posts)}) grouped by topic.", SITE + "/archive/") + header_html()
+    jumps = ('<nav class="lx2-jumps" id="top" aria-label="Jump to a topic">' + "".join(
+        f'<a href="#{k}" style="--c:{v["color"]}">{v["emoji"]}<span>{esc(v["short"])}</span><small>{len(by_cat.get(k, []))}</small></a>'
+        for k, v in SECTIONS.items()) + '</nav>')
+    doc = head("All Guides | LEXICA", f"All {len(posts)} LEXICA guides in one list, grouped by topic: dating, work, social life, charisma, psychology, culture and message templates.", SITE + "/archive/") + header_html()
     doc += (f'<main id="main" class="main-grid lx2-main"><section class="label-seo-hero"><span class="tag-premium">ARCHIVE</span><h1>All guides</h1>'
-            f'<p>{len(posts)} communication guides, grouped by topic.</p></section>{arch}</main>') + footer_html() + "</body></html>"
+            f'<p>{len(posts)} communication guides, grouped by topic. Pick a topic to jump to its list.</p>{jumps}</section>{arch}</main>') + footer_html() + "</body></html>"
     write("archive/", doc)
     doc = head("Search | LEXICA", "Search LEXICA scripts by situation.", SITE + "/search/", noindex=True, ads=False) + header_html()
     doc += ('<main id="main" class="main-grid lx2-main"><section class="label-seo-hero"><span class="tag-premium">SEARCH</span><h1>Search scripts</h1>'
@@ -1078,7 +1166,18 @@ def main():
             '<p id="lx2-status" role="status"></p></section><div id="lx2-results" class="lx2-grid"></div></main>')
     doc += footer_html() + f'<script src="/assets/search.js?v={V["search.js"]}" defer></script></body></html>'
     write("search/", doc)
-    idx = [{"t": p["title"], "u": p["path"], "e": p["excerpt"], "c": SECTIONS[p["sec"]]["short"], "d": p["pub"][:10]} for p in posts]
+    def search_terms(p):
+        """Headings and frequent words, so search finds a guide by what it covers, not only by its title."""
+        heads = " ".join(dict.fromkeys(text_of(x).strip() for x in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", p["content"], re.S)))
+        words = re.findall(r"[a-z][a-z'-]{2,}", text_of(p["content"]).lower())
+        freq = collections.Counter(w.strip("'-") for w in words if w not in STOP and w not in SEARCH_SKIP)
+        title = set(re.findall(r"[a-z]+", (p["title"] + " " + (p["excerpt"] or "")).lower()))
+        keys = [w for w, n in freq.most_common(80) if n >= 2 and w not in title][:30]
+        return trim(heads, 400), " ".join(keys)
+    idx = []
+    for p in posts:
+        h, k = search_terms(p)
+        idx.append({"t": p["title"], "u": p["path"], "e": p["excerpt"], "c": SECTIONS[p["sec"]]["short"], "d": p["pub"][:10], "h": h, "k": k})
     host_of = {p["path"]: p for p in posts}
     for old, dest in redirects.items():
         pth, _, anc = dest.partition("#")
@@ -1142,7 +1241,7 @@ LEXICA publishes English communication scripts for dating, work, social life and
     write("_redirects", "\n".join(lines) + "\n")
     nf = ('<section class="label-seo-hero" style="text-align:center"><span class="tag-premium">404</span><h1>Page not found</h1>'
           '<p>That page may have moved. Try search, or start from a topic.</p>'
-          '<p><a class="lx2-btn" href="/">Home</a> <a class="lx2-btn" href="/search/">Search</a> <a class="lx2-btn" href="/archive/">All guides</a></p></section>')
+          '<p class="lx2-nf-links"><a class="lx2-btn" href="/">Home</a><a class="lx2-btn lx2-btn-ghost" href="/search/">Search</a><a class="lx2-btn lx2-btn-ghost" href="/archive/">All guides</a></p></section>')
     write("404.html", head("Page not found | LEXICA", "Page not found", SITE + "/404.html", noindex=True, ads=False) + header_html()
           + f'<main id="main" class="main-grid lx2-main">{nf}</main>' + footer_html() + "</body></html>")
 
@@ -1165,7 +1264,7 @@ LEXICA publishes English communication scripts for dating, work, social life and
                 t, sname = "(đã gộp) " + h["title"], SECTIONS[h["sec"]]["name"]
             w.writerow([SITE + o, SITE + n, t, sname])
     write_schedule()
-    print(f"faq={FAQ_COUNT[0]} redirects={len(lines)} posts={len(posts)} pages={len(pages)} sections={ {k: len(v) for k, v in by_cat.items()} }")
+    print(f"jump-to-examples={JUMPS[0]} faq={FAQ_COUNT[0]} redirects={len(lines)} posts={len(posts)} pages={len(pages)} sections={ {k: len(v) for k, v in by_cat.items()} }")
 
 
 def write_schedule():
