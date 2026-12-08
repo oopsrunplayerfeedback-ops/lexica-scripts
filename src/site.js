@@ -107,9 +107,26 @@
   var busy = false, last = 0;
   function show(d) {
     if (!d || typeof d.online !== 'number') return;
-    box.querySelector('[data-k="online"]').textContent = fmt(Math.max(1, d.online));
-    box.querySelector('[data-k="today"]').textContent = fmt(Math.max(1, d.today));
+    var set = function (k, v) {
+      box.querySelectorAll('[data-k="' + k + '"]').forEach(function (el) { el.textContent = fmt(v); });
+      box.querySelectorAll('[data-pl^="' + k + '|"]').forEach(function (el) { var w = el.getAttribute('data-pl').split('|'); el.textContent = v === 1 ? w[1] : w[2]; });
+    };
+    set('online', Math.max(1, d.online));
+    set('today', Math.max(1, d.today));
+    set('total', Math.max(1, d.total || d.today));
     box.hidden = false;
+  }
+  // Tap the counter to open a short explanation (same idea as on Lucky Almanac).
+  var btn = box.querySelector('.lx2-live-btn'), panel = document.getElementById('lx-live-more');
+  if (btn && panel) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { btn.click(); btn.focus(); }
+    });
   }
   function ping() {
     if (busy || document.visibilityState === 'hidden' || Date.now() - last < 30000) return;
