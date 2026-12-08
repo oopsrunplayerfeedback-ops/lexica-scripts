@@ -98,46 +98,53 @@
   });
 })();
 
-// Live visitor counter (footer). Asks /api/stats once a minute while the tab is visible.
-// No cookies or local storage: visitors are counted anonymously by the Worker.
+// Live visitor counter: a small "online · today" button fixed at the bottom left, like on Lucky Almanac.
+// Tap it for details. No cookies or local storage: the Worker counts visitors anonymously.
+// Automated browsers are skipped, requests give up after 8 seconds, and the button hides itself
+// if its numbers are more than 6 minutes old, so it never shows stale figures.
 (function () {
-  var box = document.getElementById('lx-live');
-  if (!box || !window.fetch) return;
+  var btn = document.getElementById('lx-vc'), panel = document.getElementById('lx-vc-more');
+  if (!btn || !panel || !window.fetch || navigator.webdriver) return;
   var fmt = function (n) { try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); } };
-  var busy = false, last = 0;
-  function show(d) {
-    if (!d || typeof d.online !== 'number') return;
-    var set = function (k, v) {
-      box.querySelectorAll('[data-k="' + k + '"]').forEach(function (el) { el.textContent = fmt(v); });
-      box.querySelectorAll('[data-pl^="' + k + '|"]').forEach(function (el) { var w = el.getAttribute('data-pl').split('|'); el.textContent = v === 1 ? w[1] : w[2]; });
-    };
-    set('online', Math.max(1, d.online));
-    set('today', Math.max(1, d.today));
-    set('total', Math.max(1, d.total || d.today));
-    box.hidden = false;
+  var busy = false, last = 0, asked = 0;
+  function set(k, v) {
+    document.querySelectorAll('[data-k="' + k + '"]').forEach(function (el) { el.textContent = fmt(v); });
+    document.querySelectorAll('[data-pl^="' + k + '|"]').forEach(function (el) { var w = el.getAttribute('data-pl').split('|'); el.textContent = v === 1 ? w[1] : w[2]; });
   }
-  // Tap the counter to open a short explanation (same idea as on Lucky Almanac).
-  var btn = box.querySelector('.lx2-live-btn'), panel = document.getElementById('lx-live-more');
-  if (btn && panel) {
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      panel.hidden = !open;
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { btn.click(); btn.focus(); }
-    });
+  function show(d) {
+    if (!d || typeof d.online !== 'number') return false;
+    var on = Math.max(1, d.online), td = Math.max(1, d.today), tt = Math.max(td, d.total || 0);
+    set('online', on); set('today', td); set('total', tt);
+    btn.setAttribute('aria-label', fmt(on) + ' online, ' + fmt(td) + ' visitors today. Show details');
+    last = Date.now(); btn.hidden = false;
+    return true;
+  }
+  function stale() {
+    if (last && Date.now() - last > 360000) { btn.hidden = true; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
   }
   function ping() {
-    if (busy || document.visibilityState === 'hidden' || Date.now() - last < 30000) return;
-    busy = true; last = Date.now();
-    fetch('/api/stats', { method: 'POST', credentials: 'omit', cache: 'no-store' })
+    if (busy || document.visibilityState === 'hidden' || Date.now() - asked < 30000) return;
+    busy = true; asked = Date.now();
+    var ac = window.AbortController ? new AbortController() : null;
+    var tm = setTimeout(function () { if (ac) ac.abort(); }, 8000);
+    fetch('/api/stats', { method: 'POST', credentials: 'omit', cache: 'no-store', signal: ac ? ac.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(show)
-      .catch(function () {})
-      .then(function () { busy = false; });
+      .then(function (d) { if (!show(d)) stale(); })
+      .catch(stale)
+      .then(function () { clearTimeout(tm); busy = false; });
   }
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  });
   setTimeout(ping, 1200);
-  setInterval(ping, 60000);
-  document.addEventListener('visibilitychange', ping);
+  setInterval(function () { ping(); stale(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') ping(); });
 })();

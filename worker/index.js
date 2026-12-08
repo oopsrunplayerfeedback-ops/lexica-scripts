@@ -88,6 +88,8 @@ export class StatsCounter extends DurableObject {
   }
 }
 
+const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|monitor|curl|wget|python|httpclient/i;
+
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -126,8 +128,10 @@ export default {
       }
       try {
         const stub = env.STATS.get(env.STATS.idFromName("global"));
-        const visitor = method === "POST"
-          ? { ip: request.headers.get("CF-Connecting-IP") || "0", ua: (request.headers.get("User-Agent") || "").slice(0, 300) }
+        const ua = (request.headers.get("User-Agent") || "").slice(0, 300);
+        // Bots, page-speed tests and scripts read the numbers but are not counted (same list as Lucky Almanac).
+        const visitor = method === "POST" && !BOT.test(ua)
+          ? { ip: request.headers.get("CF-Connecting-IP") || "0", ua }
           : null;
         return new Response(JSON.stringify(await stub.stats(visitor)), { headers: JSON_HEADERS });
       } catch (err) {
