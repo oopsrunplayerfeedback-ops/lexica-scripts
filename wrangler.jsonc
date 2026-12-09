@@ -12,11 +12,21 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Visitor counter storage (SQLite Durable Object – available on the Workers Free plan)
+  // Storage (SQLite Durable Objects – available on the Workers Free plan):
+  // STATS = visitor counter, FEEDBACK = reader feedback from /feedback/ (managed at /admin/feedback/).
   "durable_objects": {
-    "bindings": [{ "name": "STATS", "class_name": "StatsCounter" }]
+    "bindings": [
+      { "name": "STATS", "class_name": "StatsCounter" },
+      { "name": "FEEDBACK", "class_name": "FeedbackBox" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["StatsCounter"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["StatsCounter"] },
+    { "tag": "v2", "new_sqlite_classes": ["FeedbackBox"] }
+  ],
+  // Emails each new feedback entry. Recipient/sender and the admin password are secrets set in the
+  // Cloudflare dashboard (not in this repo): FEEDBACK_TO, FEEDBACK_FROM, ADMIN_KEY (see README.md).
+  "send_email": [{ "name": "FEEDBACK_MAIL" }],
   // Auto-publishing: every 15 minutes the Worker checks public/next-publish.json and, when a scheduled
   // post is due, calls the Deploy Hook saved in the secret DEPLOY_HOOK_URL (see README.md).
   "triggers": { "crons": ["*/15 * * * *"] },

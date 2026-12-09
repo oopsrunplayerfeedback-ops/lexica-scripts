@@ -18,6 +18,7 @@ Bản làm lại hoàn toàn từ blog Blogger cũ, theo mô hình chủ đề t
 | `public/` | Website hoàn chỉnh. |
 | `wrangler.jsonc` | Cấu hình Cloudflare Workers (file tĩnh + bộ đếm người truy cập). |
 | `worker/index.js` | Mã nhỏ: bộ đếm "online now / visitors today" (`/api/…`) và kiểm tra hẹn giờ đăng bài mỗi 15 phút. |
+| `worker/feedback.js`, `worker/feedback-mail.js` | Góp ý của người đọc: API `/api/feedback`, kho lưu và email báo về Gmail (xem mục "Góp ý của người đọc"). |
 | `POSTING-SCHEDULE.txt` | Lịch bài hẹn giờ và bản nháp (tự tạo mỗi lần build). |
 | `src/url-lock.json` | Khóa URL: bài đã có URL thì giữ nguyên dù sau này đổi tiêu đề. **Luôn commit file này.** |
 | `src/pillars.json` | **Cấu trúc chủ đề**: tên, mô tả, quy tắc xếp bài vào trụ cột. |
@@ -258,6 +259,47 @@ Chân mỗi trang hiện dòng "● 12 online now · 845 visitors today".
   - Bot không chạy JavaScript sẽ không được tính.
 - **Xem số liệu**: mở `https://www.lexicascripts.com/api/stats`. Kết quả có cả `total`, tức tổng lượt khách theo ngày cộng dồn.
 - **Nếu máy chủ đếm gặp lỗi** hoặc hết hạn mức miễn phí, dòng đếm tự ẩn đi. Website vẫn chạy bình thường.
+
+## Góp ý của người đọc (/feedback/)
+
+Người đọc gửi góp ý ngay trên site. Góp ý được lưu trên Cloudflare và gửi về Gmail của bạn. Bạn xem và quản lý ở trang quản lý riêng. Form chỉ có tiếng Anh. Trang quản lý và email báo về bằng tiếng Việt.
+
+- **Trang góp ý**: `https://www.lexicascripts.com/feedback/`. Trang này có `noindex` và không gắn quảng cáo.
+  - Có link "Send feedback" ở chân mọi trang và nút "Send feedback" ở trang Contact.
+  - Link "Report a mistake" trong hộp tác giả của mỗi bài mở form với loại "Mistake or problem" chọn sẵn. Ô "Page" tự điền địa chỉ bài người đọc vừa xem.
+  - Không có nút nổi và không thêm JS vào các trang khác. JS của form (`src/feedback.js`, khoảng 3 KB) chỉ tải ở trang `/feedback/`.
+- **Trang quản lý**: `https://www.lexicascripts.com/admin/feedback/`, mật khẩu là secret `ADMIN_KEY`.
+  - Lọc theo trạng thái hoặc loại, tìm kiếm, đánh dấu Đã xem / Đã xử lý, ghi chú riêng, xóa.
+  - "Tải CSV (Excel)", "✉ Trả lời" (khi người gửi để lại email), "✉ Gửi thư thử".
+  - Google không lập chỉ mục trang này (`robots.txt`, `X-Robots-Tag`, `noindex`).
+- **Mỗi góp ý lưu**: loại (lỗi / đề xuất / khen), chủ đề, nội dung, trang, link ảnh chụp, email hoặc tên (không bắt buộc), trình duyệt, quốc gia, thời gian.
+  - **Không lưu IP.** IP chỉ được băm một chiều và giữ 1 giờ để chống spam.
+  - Trang Privacy Policy đã có thêm mục "Feedback form" giải thích điều này.
+- **Chống spam**: tối đa 5 góp ý / 10 phút mỗi kết nối, có ô bẫy bot ẩn, chỉ nhận gửi từ chính site, nội dung tối đa 10.000 ký tự.
+- **Mã nguồn**:
+  - `worker/feedback.js`: API và kho lưu (Durable Object `FeedbackBox`, SQLite).
+  - `worker/feedback-mail.js`: gửi email.
+  - `src/feedback-admin.html`: trang quản lý.
+  - `src/feedback.js`: form. Nội dung form, loại và chủ đề góp ý nằm trong `build_feedback()` ở `tools/build.py`.
+
+### Bật một lần (5 phút)
+
+Cần làm trước: Email Routing của `lexicascripts.com` đã bật và Gmail đã được xác minh (mục "Nhận thư liên hệ về Gmail" ở trên).
+
+1. Commit và push. Cloudflare tự tạo kho lưu góp ý (migration `v2` trong `wrangler.jsonc`).
+2. Cloudflare → **Workers & Pages** → `lexica-scripts` → **Settings** → **Variables and Secrets** → **Add**. Thêm 3 dòng, dòng nào cũng chọn Type **Secret**:
+   - `ADMIN_KEY`: mật khẩu trang quản lý (tự đặt, dài, khó đoán).
+   - `FEEDBACK_TO`: Gmail của bạn. Phải là địa chỉ đã **Verified** trong Email Routing → Destination addresses.
+   - `FEEDBACK_FROM`: `feedback@lexicascripts.com` (bất kỳ địa chỉ nào thuộc `lexicascripts.com`).
+   - → **Deploy**. Gõ đúng từng chữ.
+3. Thử: mở `/feedback/`, gửi một góp ý → mở `/admin/feedback/`, đăng nhập → thấy góp ý. Bấm "✉ Gửi thư thử" → kiểm tra Gmail (cả mục Spam).
+
+Gặp lỗi:
+
+- Trang quản lý báo "Chưa đặt secret ADMIN_KEY": làm bước 2.
+- Trang quản lý hiện dòng vàng "Chưa bật báo qua Gmail": thiếu hoặc gõ sai `FEEDBACK_TO` / `FEEDBACK_FROM`. Góp ý vẫn được lưu bình thường.
+- "Gửi thư thử" thất bại: `FEEDBACK_TO` phải là Gmail đã Verified; `FEEDBACK_FROM` phải thuộc `lexicascripts.com`.
+- Thư vào Spam: bấm "Không phải thư rác" một lần.
 
 ## Chi phí
 
