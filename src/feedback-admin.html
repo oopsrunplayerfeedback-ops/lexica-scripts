@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<!-- LEXICA reader feedback admin page. Built into public/admin/feedback/ by tools/build.py. Password: secret ADMIN_KEY. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LEXICA · Quản lý góp ý</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050507;color:#f4f1ea;font:15px/1.5 system-ui,sans-serif;padding:18px 12px}
+main{max-width:1000px;margin:auto}
+h1{color:#d8a84f;font-size:24px;margin:0 0 4px}
+.card{background:#0e0e14;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;margin:12px 0}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#17171f;padding:8px 10px}
+button{cursor:pointer;background:#22222c}
+button.main{background:#d8a84f;color:#080808;font-weight:700;border-color:#d8a84f}
+button:disabled{opacity:.5;cursor:wait}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px}
+.muted{color:rgba(242,244,255,.66);font-size:13px}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600}
+.k-bug{background:#5a2330;color:#ffc2cc}.k-idea{background:#4f4419;color:#ffe9a6}.k-praise{background:#1f4a3a;color:#b8f5d6}
+.s-new{background:#d8a84f;color:#080808}.s-seen{background:#3a3a48}.s-done{background:#2c5a3f;color:#c4f2d4}
+.entry{border-left:4px solid #3a3a48}
+.entry.new{border-left-color:#d8a84f}.entry.done{opacity:.72}
+.desc{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;font-size:16px}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:2px 10px;font-size:13px;color:rgba(242,244,255,.66)}
+.meta b{color:#f4f1ea;font-weight:500;overflow-wrap:anywhere}
+a{color:#7fdcea}
+textarea{width:100%;min-height:42px;margin-top:8px;resize:vertical}
+#login{max-width:420px;margin:60px auto}
+#login input{width:100%;margin:10px 0}
+.hint{background:#3b3216;border:1px solid #c9a94a;border-radius:10px;padding:10px 12px;margin:8px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <section id="login" class="card">
+    <h1>LEXICA · Quản lý góp ý</h1>
+    <p class="muted">Nhập mật khẩu quản lý (secret <code>ADMIN_KEY</code> đã đặt trong Cloudflare).</p>
+    <form id="login-form"><input id="key" type="password" autocomplete="current-password" placeholder="Mật khẩu quản lý" required>
+    <button class="main" type="submit">Đăng nhập</button></form>
+    <p id="login-error" class="muted" style="color:#ffb3c0"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="bar" style="justify-content:space-between">
+      <div><h1 id="heading">LEXICA · Góp ý</h1><span class="muted" id="summary"></span></div>
+      <div class="bar">
+        <button id="export">⬇ Tải CSV (Excel)</button>
+        <button id="test-mail">✉ Gửi thư thử</button>
+        <button id="logout">Đăng xuất</button>
+      </div>
+    </div>
+    <div id="mail-hint" class="hint" hidden>Chưa bật báo qua Gmail: cần đặt secret <b>FEEDBACK_TO</b> và <b>FEEDBACK_FROM</b> trong Cloudflare (xem README.md, mục "Góp ý của người đọc"). Góp ý vẫn được lưu bình thường.</div>
+    <div class="card bar">
+      <select id="status"><option value="">Mọi trạng thái</option><option value="new">🆕 Mới</option><option value="seen">👀 Đã xem</option><option value="done">✅ Đã xử lý</option></select>
+      <select id="kind"><option value="">Mọi loại</option><option value="bug">🐞 Báo lỗi</option><option value="idea">💡 Đề xuất</option><option value="praise">❤️ Khen / khác</option></select>
+      <input id="q" type="search" placeholder="Tìm trong nội dung, ghi chú…">
+      <button id="reload" class="main">Làm mới</button>
+    </div>
+    <div id="list"></div>
+    <div style="text-align:center"><button id="more" hidden>Xem thêm</button></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const KIND = { bug: "🐞 Báo lỗi", idea: "💡 Đề xuất", praise: "❤️ Khen / khác" };
+  const STATUS = { new: "🆕 Mới", seen: "👀 Đã xem", done: "✅ Đã xử lý" };
+  let key = sessionStorage.getItem("lexica-feedback-key") || "";
+  let lastId = null;
+
+  const call = async (path, options = {}) => {
+    const response = await fetch(path, { ...options, headers: { "X-Admin-Key": key, "Content-Type": "application/json", ...(options.headers || {}) } });
+    const body = await response.json().catch(() => ({}));
+    if (response.status === 401) { logout("Sai mật khẩu."); throw new Error("wrong_key"); }
+    if (response.status === 503 && body.error === "admin_key_not_set") { logout("Chưa đặt secret ADMIN_KEY trong Cloudflare."); throw new Error("no_key"); }
+    return body;
+  };
+  const el = (tag, attrs = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(attrs)) {
+      if (name === "class") node.className = value; else if (name.startsWith("on")) node.addEventListener(name.slice(2), value); else node.setAttribute(name, value);
+    }
+    for (const child of children) if (child != null) node.append(child);
+    return node;
+  };
+  const when = (ms) => new Date(ms).toLocaleString("vi-VN");
+
+  function logout(message = "") {
+    key = ""; sessionStorage.removeItem("lexica-feedback-key");
+    $("#app").hidden = true; $("#login").hidden = false; $("#login-error").textContent = message;
+  }
+
+  function render(row) {
+    const note = el("textarea", { placeholder: "Ghi chú riêng của bạn (tự lưu)" });
+    note.value = row.note || "";
+    note.addEventListener("change", () => call("/api/feedback/admin/update", { method: "POST", body: JSON.stringify({ id: row.id, note: note.value }) }));
+    const setStatus = (status) => async () => { await call("/api/feedback/admin/update", { method: "POST", body: JSON.stringify({ id: row.id, status }) }); load(true); };
+    const meta = el("div", { class: "meta" });
+    const add = (label, value, link) => { if (!value) return; meta.append(el("span", {}, label), el("b", {}, link ? el("a", { href: value, target: "_blank", rel: "noopener noreferrer" }, value) : value)); };
+    add("Phần", row.area); add("Trang", row.page, /^https?:\/\//i.test(row.page || ""));
+    add("Ảnh chụp / link", row.media, /^https?:\/\//i.test(row.media || "")); add("Liên hệ", row.contact);
+    add("Quốc gia", row.country); add("Trình duyệt", row.device);
+    return el("div", { class: "card entry " + row.status },
+      el("div", { class: "bar", style: "justify-content:space-between" },
+        el("div", { class: "bar" }, el("span", { class: "pill k-" + row.kind }, KIND[row.kind] || row.kind),
+          el("span", { class: "pill s-" + row.status }, STATUS[row.status] || row.status),
+          el("span", { class: "muted" }, "#" + row.id + " · " + when(row.created))),
+        el("div", { class: "bar" },
+          row.status !== "seen" ? el("button", { onclick: setStatus("seen") }, "👀 Đã xem") : null,
+          row.status !== "done" ? el("button", { onclick: setStatus("done") }, "✅ Đã xử lý") : el("button", { onclick: setStatus("new") }, "↩ Mở lại"),
+          row.contact && /@/.test(row.contact) ? el("a", { href: "mailto:" + row.contact + "?subject=" + encodeURIComponent("Re: your feedback to LEXICA (#" + row.id + ")") }, "✉ Trả lời") : null,
+          el("button", { onclick: async () => { if (confirm("Xóa góp ý #" + row.id + "?")) { await call("/api/feedback/admin/delete", { method: "POST", body: JSON.stringify({ id: row.id }) }); load(true); } } }, "🗑"))),
+      el("div", { class: "desc" }, row.description), meta, note);
+  }
+
+  async function load(reset) {
+    const params = new URLSearchParams({ limit: "50" });
+    for (const name of ["status", "kind", "q"]) if ($("#" + name).value) params.set(name, $("#" + name).value);
+    if (!reset && lastId) params.set("before", lastId);
+    const data = await call("/api/feedback/admin/list?" + params);
+    if (!data.ok) return;
+    $("#login").hidden = true; $("#app").hidden = false;
+    $("#mail-hint").hidden = Boolean(data.mail);
+    const c = data.counts || {};
+    $("#summary").textContent = `${(c.new || 0) + (c.seen || 0) + (c.done || 0)} góp ý · ${c.new || 0} mới · ${c.seen || 0} đã xem · ${c.done || 0} đã xử lý`;
+    if (reset) $("#list").replaceChildren();
+    if (reset && !data.rows.length) $("#list").append(el("p", { class: "muted card" }, "Chưa có góp ý nào phù hợp."));
+    for (const row of data.rows) $("#list").append(render(row));
+    lastId = data.rows.length ? data.rows[data.rows.length - 1].id : lastId;
+    $("#more").hidden = !data.more;
+  }
+
+  $("#login-form").addEventListener("submit", (event) => {
+    event.preventDefault(); key = $("#key").value; sessionStorage.setItem("lexica-feedback-key", key); $("#login-error").textContent = ""; load(true).catch(() => {});
+  });
+  $("#logout").addEventListener("click", () => logout());
+  $("#reload").addEventListener("click", () => load(true));
+  $("#more").addEventListener("click", () => load(false));
+  for (const id of ["status", "kind"]) $("#" + id).addEventListener("change", () => load(true));
+  $("#q").addEventListener("keydown", (event) => { if (event.key === "Enter") load(true); });
+  $("#export").addEventListener("click", async () => {
+    const response = await fetch("/api/feedback/admin/export", { headers: { "X-Admin-Key": key } });
+    if (!response.ok) return alert("Không tải được CSV.");
+    const url = URL.createObjectURL(await response.blob());
+    el("a", { href: url, download: "lexica-feedback-" + new Date().toISOString().slice(0, 10) + ".csv" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
+  $("#test-mail").addEventListener("click", async (event) => {
+    event.target.disabled = true;
+    try {
+      const r = await call("/api/feedback/admin/test-mail", { method: "POST", body: "{}" });
+      alert(r.ok ? "Đã gửi thư thử. Kiểm tra Gmail (cả mục Spam)." : r.status === "not_configured"
+        ? "Chưa cấu hình: cần secret FEEDBACK_TO và FEEDBACK_FROM." : "Gửi thất bại: " + (r.error || r.status));
+    } finally { event.target.disabled = false; }
+  });
+  if (key) load(true).catch(() => {});
+})();
+</script>
+</body>
+</html>

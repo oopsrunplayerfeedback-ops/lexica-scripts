@@ -3,6 +3,7 @@
 // This file does two small jobs:
 //   1. /api/stats  – an anonymous live visitor counter (only /api/* requests run this code).
 //   2. Every 15 minutes (cron) – auto-publishing: if a scheduled post's time has come, ask Cloudflare to rebuild.
+//   3. /api/feedback – reader feedback form and its admin page (see feedback.js).
 //
 //   POST /api/stats  -> counts this visitor, returns { online, today, total, day }
 //   GET  /api/stats  -> returns the same numbers without counting
@@ -12,6 +13,9 @@
 // so hashes cannot be linked across days or turned back into an IP. Visitor rows are kept 2 days.
 
 import { DurableObject } from "cloudflare:workers";
+import { feedbackApi } from "./feedback.js";
+
+export { FeedbackBox } from "./feedback.js";
 
 const ONLINE_WINDOW_MS = 3 * 60 * 1000;   // "online" = active in the last 3 minutes
 const TZ_OFFSET_MIN = 9 * 60;             // the day resets at midnight in this time zone (Asia/Seoul = +9h)
@@ -115,8 +119,16 @@ export default {
     console.log("auto-publish:", await autoPublish(env));
   },
 
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/feedback" || url.pathname.startsWith("/api/feedback/")) {
+      try {
+        return await feedbackApi(request, env, ctx, url);
+      } catch (err) {
+        console.log("feedback error:", String(err && err.message || err));
+        return new Response(JSON.stringify({ ok: false, error: "unavailable" }), { status: 503, headers: JSON_HEADERS });
+      }
+    }
     if (url.pathname === "/api/stats") {
       const method = request.method;
       if (method !== "GET" && method !== "POST") {

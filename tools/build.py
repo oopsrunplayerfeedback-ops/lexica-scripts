@@ -497,7 +497,7 @@ def footer_html():
 <p class="lx2-slogan">Clear words for <span>awkward moments.</span></p></div>
 <nav aria-label="Sections"><h2 class="lx2-fh">Sections</h2>{secs}</nav>
 <nav aria-label="Library"><h2 class="lx2-fh">Library</h2><a href="/archive/">All guides</a><a href="/search/">Search</a><a href="/feed.xml">Feed</a></nav>
-<nav aria-label="About"><h2 class="lx2-fh">About</h2><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
+<nav aria-label="About"><h2 class="lx2-fh">About</h2><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/contact/">Contact</a><a href="/feedback/">Send feedback</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
 </div></div><p class="lx2-copy">© LEXICA Scripts. All rights reserved.</p></footer><button type="button" class="lx-vc" id="lx-vc" hidden aria-expanded="false" aria-controls="lx-vc-more"><span class="lx-vc-dot" aria-hidden="true"></span><span><b data-k="online">0</b> online</span><span class="lx-vc-sep" aria-hidden="true">·</span><span><b data-k="today">0</b> today</span></button><div class="lx-vc-panel" id="lx-vc-more" role="region" aria-label="Visitor counter" hidden><p><b data-k="online">0</b> <span data-pl="online|person|people">people</span> active on LEXICA in the last 3 minutes</p><p><b data-k="today">0</b> <span data-pl="today|visitor|visitors">visitors</span> today (the day starts at midnight, Korea time)</p><p><b data-k="total">0</b> <span data-pl="total|visit|visits">visits</span> in total since the counter started (each browser counts once a day)</p><p class="lx-vc-note"><a href="/privacy-policy/#visitor-counter">How the counter works</a></p></div>
 <script src="/assets/site.js?v={V['site.js']}" defer></script>
 {"<script>window.LEXICA_GA_IMMEDIATE=true</script>" if GA_IMMEDIATE else ""}<script src="/assets/analytics.js?v={V['analytics.js']}" defer></script>"""
@@ -583,7 +583,7 @@ def fix_images(content, slug):
 AUTHOR_BOX = (f'<aside class="lx2-author" aria-label="About the author"><span class="lx2-author-mark" aria-hidden="true">{esc("".join(w[0] for w in AUTHOR_NAME.split()[-2:]).upper())}</span>'
               f'<div><h2>Written by <a href="{AUTHOR_URL}" rel="author">{esc(AUTHOR_NAME)}</a></h2><small>{esc(AUTHOR_ROLE)}</small><p>{esc(AUTHOR_BIO)} '
               f'<a href="{AUTHOR_URL}">About the author</a> · <a href="/editorial-standards/">Editorial standards</a> · '
-              f'<a href="/contact/">Report a mistake</a></p></div></aside>')
+              f'<a href="/feedback/?kind=bug">Report a mistake</a></p></div></aside>')
 
 
 EXAMPLE_JUMP_WORDS = 120   # words between "In short" and the first sample lines before a jump link is worth it
@@ -727,6 +727,12 @@ def build_post(p, posts_by_cat, all_posts, visuals):
 
 PRIVACY_COUNTER = ('<h2 id="visitor-counter">Visitor counter</h2><p>The "online now" and "visitors today" numbers on the small button at the bottom left of each page, and the running total you see when you tap it, are counted anonymously. When a page is open, your browser asks our server for the numbers about once a minute. The server turns your IP address and browser type, together with a random key that changes every day, into a one-way code, and counts each code once per day. We do not store IP addresses, set cookies or use local storage for this counter, the daily key is thrown away, and the codes are deleted after two days, so they cannot identify you or follow you from one day to the next. Search engine crawlers, automated browsers and speed tests are not counted.</p>')
 
+PRIVACY_FEEDBACK = ('<h2 id="feedback-form">Feedback form</h2><p>When you send a message through our <a href="/feedback/">feedback form</a>, we store what you write, the type of feedback and topic you choose, the page address and any screenshot link you add, and your email address or name only if you choose to give one. We also store your browser type and the country your connection comes from, so we can understand and fix display problems. We do not store your IP address: to stop spam, the server turns it into a one-way code that is kept for one hour. Each message is also sent to the editor by email. We use feedback only to improve LEXICA and, if you left an email address, to reply to you. We never sell it or use it for marketing. To ask us to delete a message you sent, please <a href="/contact/">contact us</a>.</p>')
+
+CONTACT_FEEDBACK = ('<h2 id="feedback">Quick feedback</h2><p>Spotted a mistake, a broken link or a script that doesn\'t sound right? Have an idea for a new guide? '
+                    'Use the short feedback form. It takes less than a minute, and an email address is optional.</p>'
+                    '<p><a class="lx2-btn" href="/feedback/">Send feedback</a></p>')
+
 PAGE_MAP = {
     "/p/about-us.html": "/about/", "/p/contact-us.html": "/contact/", "/p/privacy-policy.html": "/privacy-policy/",
     "/p/terms-of-service.html": "/terms/", "/p/chathub.html": "/contact/", "/p/editorial-standards.html": "/editorial-standards/",
@@ -748,7 +754,10 @@ def build_page(p, seo):
     ex = load_json("page-extras.json", {}).get(SITE + p["old"], {})
     content = fix_images(ex.get("collection") or p["content"], p["path"])
     if p["path"] == "/privacy-policy/":
-        content += PRIVACY_COUNTER
+        content += PRIVACY_COUNTER + PRIVACY_FEEDBACK
+    if p["path"] == "/contact/":
+        content = content.replace("<h2>What you can write about</h2>", CONTACT_FEEDBACK + "<h2>What you can write about</h2>", 1) \
+            if "<h2>What you can write about</h2>" in content else content + CONTACT_FEEDBACK
     parent = ("Message Templates", "/messages/") if p["path"].startswith("/messages/") else ("About", "/about/") if p["path"] == AUTHOR_URL else None
     crumbs = [("Home", "/")] + ([parent] if parent else []) + [(p["title"], p["path"])]
     bc = ('<nav aria-label="Breadcrumb" class="lexica-breadcrumb"><ol>' + "".join(
@@ -934,6 +943,43 @@ def make_relinker(mapping):
     return fix
 
 
+FEEDBACK_KINDS = [("bug", "Mistake or problem"), ("idea", "Suggestion or topic idea"), ("praise", "Praise or something else")]
+FEEDBACK_AREAS = ["A script or guide", "Site design or display", "Speed or loading", "Search or navigation", "Other"]
+
+
+def build_feedback():
+    """/feedback/ (reader form, posts to the Worker at /api/feedback) and /admin/feedback/ (admin page, password ADMIN_KEY)."""
+    kinds = "".join(f'<label><input type="radio" name="kind" value="{k}"{" checked" if i == 0 else ""}> {esc(n)}</label>'
+                    for i, (k, n) in enumerate(FEEDBACK_KINDS))
+    areas = '<option value="">Choose (optional)</option>' + "".join(f'<option>{esc(a)}</option>' for a in FEEDBACK_AREAS)
+    body = (
+        '<main id="main" class="main-grid lx2-main"><section class="label-seo-hero lx-fb-wrap"><span class="tag-premium">FEEDBACK</span>'
+        '<h1>Send feedback</h1><p>Found a mistake, a broken link or a script that doesn\'t sound right? Have an idea for a guide? '
+        'Tell us here. The editor reads every message.</p>'
+        '<form id="lx-fb" class="lx-fb" novalidate>'
+        f'<fieldset><legend>What is it about?</legend><div class="lx-fb-kinds">{kinds}</div></fieldset>'
+        '<label for="lx-fb-desc">Your feedback <span aria-hidden="true">*</span></label>'
+        '<textarea id="lx-fb-desc" required maxlength="10000" rows="6" placeholder="What did you notice? Quote the line or describe the problem, or tell us your idea."></textarea>'
+        '<label for="lx-fb-page">Page (optional)</label>'
+        '<input id="lx-fb-page" type="url" maxlength="500" placeholder="https://www.lexicascripts.com/…" inputmode="url">'
+        f'<label for="lx-fb-area">Topic (optional)</label><select id="lx-fb-area">{areas}</select>'
+        '<label for="lx-fb-media">Screenshot link (optional)</label>'
+        '<input id="lx-fb-media" type="url" maxlength="2000" placeholder="https://" inputmode="url">'
+        '<label for="lx-fb-contact">Your email or name (optional, only if you\'d like a reply)</label>'
+        '<input id="lx-fb-contact" type="text" maxlength="200" autocomplete="email">'
+        '<div class="lx-fb-trap" aria-hidden="true"><label for="lx-fb-website">Website</label><input id="lx-fb-website" tabindex="-1" autocomplete="off"></div>'
+        '<button type="submit" class="lx2-btn" id="lx-fb-send">Send feedback</button>'
+        '<p id="lx-fb-result" class="lx-fb-msg" role="status" tabindex="-1" hidden></p>'
+        '<p class="lx-fb-note">Please don\'t include passwords or other sensitive personal details. LEXICA can\'t offer counselling or crisis support. '
+        'See how we handle feedback in our <a href="/privacy-policy/#feedback-form">Privacy Policy</a>, or <a href="/contact/">email us</a> instead.</p>'
+        '</form></section></main>')
+    doc = head("Send Feedback | LEXICA", "Report a mistake, a broken link or a script that doesn't sound right, or suggest a new LEXICA guide.",
+               SITE + "/feedback/", noindex=True, ads=False)
+    write("feedback/", doc + header_html() + body + footer_html()
+          + f'<script src="/assets/feedback.js?v={V["feedback.js"]}" defer></script></body></html>')
+    write("admin/feedback/", read(os.path.join(TPL, "feedback-admin.html")))
+
+
 def main():
     global V
     # read every post first: if a published or scheduled post has an error, stop before touching public/
@@ -968,7 +1014,7 @@ def main():
     for old in ("og-default.png",):
         if os.path.exists(os.path.join(A, old)):
             os.remove(os.path.join(A, old))
-    for n in ("site.js", "analytics.js", "post-visual.js", "collection.js", "search.js"):
+    for n in ("site.js", "analytics.js", "post-visual.js", "collection.js", "search.js", "feedback.js"):
         if n == "post-visual.js" and not IMAGES:
             if os.path.exists(os.path.join(A, n)):
                 os.remove(os.path.join(A, n))
@@ -1016,7 +1062,7 @@ def main():
     # ---- new structure: every post gets a section and a clean URL /<section>/<slug>/
     global CATS
     CATS = {k: (f"/{k}/", v["name"], v["emoji"], v["color"]) for k, v in SECTIONS.items()}
-    taken = set(CATS) | {"about", "contact", "privacy-policy", "terms", "chat-hub", "editorial-standards", "archive", "search", "assets", "messages", "api", "author"}
+    taken = set(CATS) | {"about", "contact", "privacy-policy", "terms", "chat-hub", "editorial-standards", "archive", "search", "assets", "messages", "api", "author", "feedback", "admin"}
     lock_file = os.path.join(TPL, "url-lock.json")
     lock = json.load(open(lock_file, encoding="utf8")) if os.path.exists(lock_file) else {"paths": {}}
     locked = lock["paths"]
@@ -1168,6 +1214,7 @@ def main():
             '<p id="lx2-status" role="status"></p></section><div id="lx2-results" class="lx2-grid"></div></main>')
     doc += footer_html() + f'<script src="/assets/search.js?v={V["search.js"]}" defer></script></body></html>'
     write("search/", doc)
+    build_feedback()
     def search_terms(p):
         """Headings and frequent words, so search finds a guide by what it covers, not only by its title."""
         heads = " ".join(dict.fromkeys(text_of(x).strip() for x in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", p["content"], re.S)))
@@ -1208,7 +1255,7 @@ def main():
     pg = [(SITE + "/", newest)] + [(f"{SITE}/{k}/", max([x["upd"] for x in by_cat.get(k, [])] or [newest])) for k in SECTIONS]
     pg += [(SITE + p["path"], p["upd"]) for p in pages if p["path"] not in NOINDEX_PAGES] + [(SITE + "/archive/", newest)]
     write("sitemap-pages.xml", sm(pg))
-    write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /search/?q=\nDisallow: /search?q=\n\n"
+    write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /search/?q=\nDisallow: /search?q=\nDisallow: /admin/\n\n"
                         f"Sitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-pages.xml\n")
     sec_lines = "\n".join(f"- [{v['name']}]({SITE}/{k}/): {v['desc']} ({len(by_cat.get(k, []))} guides)" for k, v in SECTIONS.items())
     top = "\n".join(f"- [{q['title']}]({SITE}{q['path']})" for q in feat)
@@ -1238,7 +1285,8 @@ LEXICA publishes English communication scripts for dating, work, social life and
     write("ads.txt", "google.com, pub-2769577563100568, DIRECT, f08c47fec0942fa0\n")
     write("_headers", "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n"
                       "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-                      "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
+                      "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
+                      "/admin/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n")
     lines = [f"{o} {n} 301" for o, n in sorted(old_to_new.items()) if o != n and " " not in o]
     write("_redirects", "\n".join(lines) + "\n")
     nf = ('<section class="label-seo-hero" style="text-align:center"><span class="tag-premium">404</span><h1>Page not found</h1>'
