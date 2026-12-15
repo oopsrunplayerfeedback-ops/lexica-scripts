@@ -34,6 +34,7 @@ AUTHOR_BIO = ("A Japanese-language teacher who writes and edits every guide on L
               "against our editorial standards before it is published or updated.")
 CONTACT_EMAIL = "theverbalarchitect@lexicascripts.com"   # forwarded to your Gmail by Cloudflare Email Routing (README)
 IMAGES = False   # False = text-only site: no photos/illustrations are published (much lighter pages). True = use downloaded images.
+BING_SITE_VERIFY = "AD81C3E913B023398C27EA63FD8D9CBC"   # Bing Webmaster Tools ownership check: keep it, even after verifying
 OG_IMAGE = "/assets/og-default.jpg"   # one small shared preview image for social shares
 VISUAL_BASE = "https://lexica-image-assets.thuhienmaytinh.chatgpt.site/images/"
 
@@ -451,6 +452,7 @@ def head(title, desc, canon, kind="website", extra="", image=None, noindex=False
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{esc(canon)}">
+<meta name="msvalidate.01" content="{BING_SITE_VERIFY}">
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="LEXICA Scripts" href="/feed.xml">
 <meta name="theme-color" content="#050507">
