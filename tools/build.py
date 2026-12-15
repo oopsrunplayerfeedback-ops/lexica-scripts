@@ -735,6 +735,8 @@ CONTACT_FEEDBACK = ('<h2 id="feedback">Quick feedback</h2><p>Spotted a mistake, 
                     'Use the short feedback form. It takes less than a minute, and an email address is optional.</p>'
                     '<p><a class="lx2-btn" href="/feedback/">Send feedback</a></p>')
 
+PRIVACY_CLARITY = ('<h2 id="microsoft-clarity">Microsoft Clarity</h2><p>We use Microsoft Clarity to see how visitors use LEXICA, for example where people tap, how far they scroll and where a page is confusing, so we can improve the design and content. Clarity and Microsoft Advertising collect usage data through first-party and third-party cookies and similar technologies, and may record anonymised sessions of how a page is used. Text you type into forms is masked. This data is used for site optimisation and, by Microsoft, for advertising and other purposes described in the <a href="https://privacy.microsoft.com/privacystatement" rel="nofollow noopener">Microsoft Privacy Statement</a>. Clarity starts only after you first scroll, tap or move the mouse on a page.</p>')
+
 PAGE_MAP = {
     "/p/about-us.html": "/about/", "/p/contact-us.html": "/contact/", "/p/privacy-policy.html": "/privacy-policy/",
     "/p/terms-of-service.html": "/terms/", "/p/chathub.html": "/contact/", "/p/editorial-standards.html": "/editorial-standards/",
@@ -756,7 +758,7 @@ def build_page(p, seo):
     ex = load_json("page-extras.json", {}).get(SITE + p["old"], {})
     content = fix_images(ex.get("collection") or p["content"], p["path"])
     if p["path"] == "/privacy-policy/":
-        content += PRIVACY_COUNTER + PRIVACY_FEEDBACK
+        content += PRIVACY_COUNTER + PRIVACY_FEEDBACK + PRIVACY_CLARITY
     if p["path"] == "/contact/":
         content = content.replace("<h2>What you can write about</h2>", CONTACT_FEEDBACK + "<h2>What you can write about</h2>", 1) \
             if "<h2>What you can write about</h2>" in content else content + CONTACT_FEEDBACK
