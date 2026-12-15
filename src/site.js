@@ -99,6 +99,7 @@
 })();
 
 // Live visitor counter: a small "online · today" button fixed at the bottom left, like on Lucky Almanac.
+// It is shown only once today's visitors reach visitorCounterShowFrom (site.config.json).
 // Tap it for details. No cookies or local storage: the Worker counts visitors anonymously.
 // Automated browsers are skipped, requests give up after 8 seconds, and the button hides itself
 // if its numbers are more than 6 minutes old, so it never shows stale figures.
@@ -107,12 +108,15 @@
   if (!btn || !panel || !window.fetch || navigator.webdriver) return;
   var fmt = function (n) { try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); } };
   var busy = false, last = 0, asked = 0;
+  var showFrom = parseInt(btn.getAttribute('data-show-from'), 10) || 0;   // visitorCounterShowFrom in site.config.json
   function set(k, v) {
     document.querySelectorAll('[data-k="' + k + '"]').forEach(function (el) { el.textContent = fmt(v); });
     document.querySelectorAll('[data-pl^="' + k + '|"]').forEach(function (el) { var w = el.getAttribute('data-pl').split('|'); el.textContent = v === 1 ? w[1] : w[2]; });
   }
   function show(d) {
     if (!d || typeof d.online !== 'number') return false;
+    // The visit is always counted (the POST above); the button only appears on days with enough visitors.
+    if (d.today < showFrom) { btn.hidden = true; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); last = Date.now(); return true; }
     var on = Math.max(1, d.online), td = Math.max(1, d.today), tt = Math.max(td, d.total || 0);
     set('online', on); set('today', td); set('total', tt);
     btn.setAttribute('aria-label', fmt(on) + ' online, ' + fmt(td) + ' visitors today. Show details');

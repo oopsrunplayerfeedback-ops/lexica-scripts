@@ -247,6 +247,9 @@ Nếu thư trả lời hay vào Spam của người nhận, thêm vào bản ghi
 
 Chân mỗi trang hiện dòng "● 12 online now · 845 visitors today".
 
+- **Chỉ hiện khi đông khách**: nút đếm chỉ hiện khi trong ngày đã có từ **200** lượt khách trở lên. Ngày ít khách thì nút ẩn, nhưng việc đếm vẫn chạy bình thường.
+  - Muốn đổi ngưỡng: sửa `visitorCounterShowFrom` trong `site.config.json` (ở thư mục gốc repo) → Commit → Push. Đặt `0` để luôn hiện.
+  - Trang Privacy Policy tự cập nhật theo con số này mỗi lần build.
 - **Online now**: số người có trang đang mở trong 3 phút gần nhất. Trình duyệt hỏi máy chủ mỗi phút một lần, chỉ khi tab đang mở trên màn hình.
 - **Visitors today**: số người khác nhau đã vào trong ngày. Ngày được tính lại từ 0 lúc nửa đêm giờ Hàn Quốc. Muốn đổi múi giờ, sửa `TZ_OFFSET_MIN` trong `worker/index.js`.
 - **Ẩn danh**:
