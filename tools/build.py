@@ -115,6 +115,34 @@ def seo_title(t):
     return f"{t} | LEXICA" if len(t) + 9 <= 65 else t
 
 
+TITLE_MAX = 70   # Bing Site Scan warns about <title> longer than 70 characters; the visible H1 keeps the full title
+
+
+def fit_title(t, limit=TITLE_MAX):
+    """Shorten a long <title> for search results: drop the brand, then trailing items of the subtitle
+    ("Topic: A, B, C and D" -> "Topic: A and B"), then the subtitle, then the last clause, then cut at a word."""
+    if len(t) <= limit:
+        return t
+    base = t[:-len(" | LEXICA")] if t.endswith(" | LEXICA") else t
+    if len(base) <= limit:
+        return base
+    if ":" in base:
+        lead, sub = (x.strip() for x in base.split(":", 1))
+        parts = [x for x in re.split(r",\s*(?:and\s+)?|\s+and\s+", sub) if x]
+        for n in range(len(parts) - 1, 0, -1):
+            tail = parts[0] if n == 1 else ", ".join(parts[:n - 1]) + " and " + parts[n - 1]
+            if len(f"{lead}: {tail}") <= limit:
+                return f"{lead}: {tail}"
+        if len(lead) <= limit:
+            return lead
+    # cut before the last clause that still fits ("... When Everyone Is on Their Phone" -> "...")
+    for words in ("When|Without|While|Before|After|Because|If|Who|That|Until", "in|at|on|for|from|From|with|With"):
+        for m in reversed(list(re.finditer(rf"\s(?:{words})\s", base))):
+            if 35 <= m.start() <= limit:
+                return base[:m.start()].rstrip(",;:-–— ")
+    return base[:limit + 1].rsplit(" ", 1)[0].rstrip(",;:-–— ")
+
+
 def meta_desc(d, limit=158):
     """Keep meta descriptions inside what search results show, ending on a full sentence when possible."""
     d = re.sub(r"\s+", " ", d or "").strip()
@@ -444,6 +472,7 @@ def head(title, desc, canon, kind="website", extra="", image=None, noindex=False
     img = (f'<meta property="og:image" content="{esc(image)}"><meta name="twitter:image" content="{esc(image)}">'
            + ('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if image.endswith(OG_IMAGE) else ""))
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
+    title = fit_title(title)
     robots = "noindex,follow" if noindex else "index,follow,max-image-preview:large"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
